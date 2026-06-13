@@ -1,0 +1,2 @@
+[x, y, z] = dong_hoc_thuan(0, 0, 0, 0, 0)
+[xf, yf, zf, vxf, vyf, vzf] = forward_kinematic(0, 0, 0, 0, 0)
