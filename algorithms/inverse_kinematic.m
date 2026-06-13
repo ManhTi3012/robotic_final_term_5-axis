@@ -3,8 +3,8 @@ function [ang1_i, ang2_i, ang3_i, ang4_i, ang5_i] = inverse_kinematic(xi, yi, zi
 %   Detailed explanation goes here
 
 % Kinematic model info (m, rad)
-L1 = 0.225;    % distance from link 2 pivot to link 3 pivot
-L2 = 0.42;    % distance from link 3 pivot to ball joint center
+L1 = 0.4;    % distance from link 2 pivot to link 3 pivot
+L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
 
 
@@ -53,17 +53,10 @@ vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
-% In the local frame, the Pitch angle (ang5) creates the X component.
-% sin(ang5) is the magnitude of the vector projected on the YZ plane.
 ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-
-% The Roll angle (ang4) dictates the balance between Y and Z components.
-% vy_local = sin(ang4)*sin(ang5)
-% vz_local = -cos(ang4)*sin(ang5)
 ang4_i = atan2(vy_local, -vz_local);
 
-% Singularity handling (Gimbal Lock)
-% If the tool points straight ahead (ang5 is ~0), roll is undefined.
+% gimbal lock
 if abs(ang5_i) < 1e-5
     ang4_i = 0;
 end

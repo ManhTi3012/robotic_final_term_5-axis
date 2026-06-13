@@ -40,7 +40,7 @@ smiData.RigidTransform(3).ID = 'B[link_1-1:-:link_2-1]';
 
 %Translation Method - Cartesian
 %Rotation Method - Arbitrary Axis
-smiData.RigidTransform(4).translation = [-225 -9.6633812063373625e-13 54.999999999999773];  % mm
+smiData.RigidTransform(4).translation = [-400.00000000000006 -1.5347723092418164e-12 54.999999999999744];  % mm
 smiData.RigidTransform(4).angle = 3.2368285245694686e-15;  % rad
 smiData.RigidTransform(4).axis = [0.99469179382648676 0.10289915108612861 1.6564945978778314e-16];
 smiData.RigidTransform(4).ID = 'F[link_1-1:-:link_2-1]';
@@ -54,21 +54,21 @@ smiData.RigidTransform(5).ID = 'B[link_2-1:-:link_3-1]';
 
 %Translation Method - Cartesian
 %Rotation Method - Arbitrary Axis
-smiData.RigidTransform(6).translation = [-2.8421709430404007e-13 -70.000000000000014 -2.8421709430404007e-14];  % mm
+smiData.RigidTransform(6).translation = [-2.7000623958883807e-13 -69.999999999999972 -4.9737991503207013e-14];  % mm
 smiData.RigidTransform(6).angle = 2.0943951023931975;  % rad
 smiData.RigidTransform(6).axis = [-0.57735026918962651 -0.57735026918962451 -0.57735026918962629];
 smiData.RigidTransform(6).ID = 'F[link_2-1:-:link_3-1]';
 
 %Translation Method - Cartesian
 %Rotation Method - Arbitrary Axis
-smiData.RigidTransform(7).translation = [-6.2450045135165055e-13 0 180];  % mm
+smiData.RigidTransform(7).translation = [-6.2450045135165055e-13 0 180.00000000000011];  % mm
 smiData.RigidTransform(7).angle = 3.463725763227478e-15;  % rad
 smiData.RigidTransform(7).axis = [-0 -1 0];
 smiData.RigidTransform(7).ID = 'B[link_3-1:-:link_4-1]';
 
 %Translation Method - Cartesian
 %Rotation Method - Arbitrary Axis
-smiData.RigidTransform(8).translation = [-2.0874601832531051e-10 240 8.99907334713151e-15];  % mm
+smiData.RigidTransform(8).translation = [-1.9132920051612816e-10 219.99999999999966 -9.2076226925400594e-15];  % mm
 smiData.RigidTransform(8).angle = 2.0943951023936975;  % rad
 smiData.RigidTransform(8).axis = [0.57735026918979293 -0.57735026918929133 0.57735026918979293];
 smiData.RigidTransform(8).ID = 'F[link_3-1:-:link_4-1]';
@@ -82,9 +82,9 @@ smiData.RigidTransform(9).ID = 'B[link_4-1:-:link_5-1]';
 
 %Translation Method - Cartesian
 %Rotation Method - Arbitrary Axis
-smiData.RigidTransform(10).translation = [-70.000000000000085 2.2737367544323206e-13 50.000000000000014];  % mm
+smiData.RigidTransform(10).translation = [-70.000000000000057 2.5579538487363607e-13 50];  % mm
 smiData.RigidTransform(10).angle = 3.1415926535897931;  % rad
-smiData.RigidTransform(10).axis = [-1 -9.8858262784250075e-34 3.1441733855524538e-17];
+smiData.RigidTransform(10).axis = [-1 5.521613276660736e-34 -7.8105776115333996e-18];
 smiData.RigidTransform(10).ID = 'F[link_4-1:-:link_5-1]';
 
 %Translation Method - Cartesian
@@ -109,40 +109,40 @@ smiData.Solid(6).ID = '';
 
 %Inertia Type - Custom
 %Visual Properties - Simple
-smiData.Solid(1).mass = 1.3160030993727418;  % kg
-smiData.Solid(1).CoM = [-6.0099262806883327e-07 8.3553211055538501 9.0266014173086511];  % mm
+smiData.Solid(1).mass = 1.3160030993727421;  % kg
+smiData.Solid(1).CoM = [-6.0099262806883317e-07 8.3553211055538483 9.0266014173086511];  % mm
 smiData.Solid(1).MoI = [3191.137341817222 2119.921303110762 2799.5915586012466];  % kg*mm^2
-smiData.Solid(1).PoI = [99.252048796804004 -4.4295968045647808e-05 0.00014648691570115887];  % kg*mm^2
+smiData.Solid(1).PoI = [99.252048796804004 -4.4295968045647815e-05 0.00014648691570115887];  % kg*mm^2
 smiData.Solid(1).color = [1 0.50196078431372548 0.50196078431372548];
 smiData.Solid(1).opacity = 1;
 smiData.Solid(1).ID = 'link_1*:*Default';
 
 %Inertia Type - Custom
 %Visual Properties - Simple
-smiData.Solid(2).mass = 2.8283635973415766;  % kg
-smiData.Solid(2).CoM = [-112.50000000000001 0 8.0157826313016477e-05];  % mm
-smiData.Solid(2).MoI = [4253.33307485151 27237.22273659565 26685.953759981567];  % kg*mm^2
-smiData.Solid(2).PoI = [-0.00010810434243920567 0 0.0023836802218498414];  % kg*mm^2
+smiData.Solid(2).mass = 4.2028277738547928;  % kg
+smiData.Solid(2).CoM = [-200 -7.0348671538832415e-13 0];  % mm
+smiData.Solid(2).MoI = [5971.3982156433085 94123.671336199972 93572.338694247548];  % kg*mm^2
+smiData.Solid(2).PoI = [-0.00019218549908157673 0 0.0018378679578112433];  % kg*mm^2
 smiData.Solid(2).color = [0.50196078431372548 1 0.50196078431372548];
 smiData.Solid(2).opacity = 1;
 smiData.Solid(2).ID = 'link_2*:*Default';
 
 %Inertia Type - Custom
 %Visual Properties - Simple
-smiData.Solid(3).mass = 0.9099869847333486;  % kg
-smiData.Solid(3).CoM = [-0.10648151885515576 -1.186385397089006e-05 -28.60733888305187];  % mm
-smiData.Solid(3).MoI = [4862.2355287144992 2354.4021989616249 7017.5810477651539];  % kg*mm^2
-smiData.Solid(3).PoI = [0.00026565977452095872 -0.6184679078374381 -0.00086499913416216237];  % kg*mm^2
+smiData.Solid(3).mass = 0.90998698473334849;  % kg
+smiData.Solid(3).CoM = [-0.10648151885515558 -1.1863853970761892e-05 -28.607338883051874];  % mm
+smiData.Solid(3).MoI = [4862.2355287144983 2354.4021989616249 7017.581047765153];  % kg*mm^2
+smiData.Solid(3).PoI = [0.00026565977452371601 -0.61846790783743522 -0.00086499913416217256];  % kg*mm^2
 smiData.Solid(3).color = [0.50196078431372548 0.50196078431372548 0.50196078431372548];
 smiData.Solid(3).opacity = 1;
 smiData.Solid(3).ID = 'link_0*:*Default';
 
 %Inertia Type - Custom
 %Visual Properties - Simple
-smiData.Solid(4).mass = 1.6445190970699819;  % kg
-smiData.Solid(4).CoM = [-2.7474213777959985e-06 152.06848033691421 20.211431065598934];  % mm
-smiData.Solid(4).MoI = [9690.3838818511758 3946.1879783390532 7875.2163436455139];  % kg*mm^2
-smiData.Solid(4).PoI = [2171.5328257445872 0.00070327846482935361 -0.00021071731530888978];  % kg*mm^2
+smiData.Solid(4).mass = 1.6085903444416443;  % kg
+smiData.Solid(4).CoM = [-2.6907130901445768e-06 136.36598534338452 19.099351181607812];  % mm
+smiData.Solid(4).MoI = [8278.2738653976267 3829.4796568203919 6530.9006554906427];  % kg*mm^2
+smiData.Solid(4).PoI = [1834.7430151052831 0.00059820601645793538 -0.00016801833149928807];  % kg*mm^2
 smiData.Solid(4).color = [1 1 0.50196078431372548];
 smiData.Solid(4).opacity = 1;
 smiData.Solid(4).ID = 'link_4*:*Default';
@@ -190,6 +190,6 @@ smiData.RevoluteJoint(3).ID = '[link_2-1:-:link_3-1]';
 smiData.RevoluteJoint(4).Rz.Pos = -89.999999999965567;  % deg
 smiData.RevoluteJoint(4).ID = '[link_3-1:-:link_4-1]';
 
-smiData.RevoluteJoint(5).Rz.Pos = 89.999999999949992;  % deg
+smiData.RevoluteJoint(5).Rz.Pos = 89.99999999995002;  % deg
 smiData.RevoluteJoint(5).ID = '[link_4-1:-:link_5-1]';
 
