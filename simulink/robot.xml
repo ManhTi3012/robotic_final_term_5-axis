@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<Created by="" on="06/13/26||11:21:58" using="Simscape Multibody Link Version 6.1" from="SolidWorks 30.1.0"/>
+<Created by="" on="06/13/26||13:06:37" using="Simscape Multibody Link Version 6.1" from="SolidWorks 30.1.0"/>
 <ModelUnits mass="kilogram" length="millimeter"/>
 <DataUnits mass="kilogram" length="meter"/>
-<RootAssembly name="robot" uid="robot" version="416">
-<AssemblyFile name="robot.SLDASM" type="SolidWorks Assembly"/>
+<RootAssembly name="" uid="" version="140">
+<AssemblyFile name="" type="SolidWorks Assembly"/>
 <InstanceTree>
 <Instance name="link_1-1" uid="link_1-1" entityUid="link_1*:*Default">
 <Transform>
-<Rotation>-3.4972025275692703e-15 0 1.0000000000000002 -1.0000000000000002 -1.2497700340263926e-12 -3.4972025275692431e-15 1.2497700340263922e-12 -1 0</Rotation>
-<Translation>0 0 0.080000000000000349</Translation>
+<Rotation>-3.4416913763406706e-15 0 1.0000000000000004 -1 -1.2498835487457126e-12 -3.552713678800508e-15 1.2498835487457122e-12 -1 0</Rotation>
+<Translation>0 0 0.08000000000000046</Translation>
+</Transform>
+</Instance>
+<Instance name="link_2-1" uid="link_2-1" entityUid="link_2*:*Default">
+<Transform>
+<Rotation>-3.7253345185806808e-15 1.7872622208070799e-16 -0.99999999999999989 -1 -3.5110803153770576e-15 3.7253345185806816e-15 -3.5110803153770576e-15 1 1.7872622208072106e-16</Rotation>
+<Translation>0.12499999999999896 -0.22500000000000042 0.08000000000000046</Translation>
 </Transform>
 </Instance>
 <Instance name="link_0-1" uid="link_0-1" grounded="true" entityUid="link_0*:*Default">
@@ -18,28 +24,22 @@
 <Translation>0 0 0</Translation>
 </Transform>
 </Instance>
-<Instance name="link_5-1" uid="link_5-1" entityUid="link_5*:*Default">
+<Instance name="link_4-1" uid="link_4-1" entityUid="link_4*:*Default">
 <Transform>
-<Rotation>-3.1656871518553315e-15 3.3941310321746383e-15 1 -1 4.0342044059538077e-15 -3.1656651454518052e-15 -3.3688219229212788e-15 -1 3.4218866077934984e-15</Rotation>
-<Translation>-2.1773349585382314e-15 -0.69499999999999951 0.080000000000000238</Translation>
-</Transform>
-</Instance>
-<Instance name="link_2-1" uid="link_2-1" entityUid="link_2*:*Default">
-<Transform>
-<Rotation>-3.5070938540830755e-15 0 -1 -1 -3.365797224264e-15 3.5070938540830743e-15 -3.365797224264e-15 1 0</Rotation>
-<Translation>0.12499999999999899 -0.22500000000000039 0.080000000000000487</Translation>
+<Rotation>6.0733362783338407e-13 3.9223571401942229e-15 1 -8.6941980498758277e-13 1 -3.9223571396661862e-15 -1 -8.6941980498758045e-13 6.0733362783338407e-13</Rotation>
+<Translation>-2.6905561112400278e-15 -0.64500000000000002 0.079999999999999988</Translation>
 </Transform>
 </Instance>
 <Instance name="link_3-1" uid="link_3-1" entityUid="link_3*:*Default">
 <Transform>
-<Rotation>-6.9237278816456054e-15 -1 -3.4914813388431432e-15 3.6138626813286834e-15 3.4914813388431184e-15 -1 1 -6.9237278816456204e-15 3.6138626813286834e-15</Rotation>
-<Translation>-1.0231365429512566e-15 -0.22499999999999995 0.080000000000000057</Translation>
+<Rotation>-6.876337706316349e-15 -0.99999999999999989 -3.9728774637056083e-15 3.4694469519536142e-15 3.972877463705587e-15 -1 1.0000000000000002 -6.87633770631636e-15 3.4972025275692431e-15</Rotation>
+<Translation>-1.0304257447302234e-15 -0.22499999999999998 0.080000000000000043</Translation>
 </Transform>
 </Instance>
-<Instance name="link_4-1" uid="link_4-1" entityUid="link_4*:*Default">
+<Instance name="link_5-1" uid="link_5-1" entityUid="link_5*:*Default">
 <Transform>
-<Rotation>-0.0038198168029880725 -0.069482303622119684 0.99757587104087242 -0.0047322940798822282 -0.99757072245360412 -0.069500065439795491 0.99998150702517152 -0.0049862999065357775 0.0034817267137096913</Rotation>
-<Translation>-1.9666007779239831e-15 -0.625 0.080000000000000127</Translation>
+<Rotation>-3.8812519762273305e-15 3.372302437298913e-15 1.0000000000000002 -1 3.5803453087373287e-15 -3.8812519762273415e-15 -3.5803453087373444e-15 -1.0000000000000002 3.372302437298913e-15</Rotation>
+<Translation>-2.9802549317281546e-15 -0.71500000000000008 0.07999999999999996</Translation>
 </Transform>
 </Instance>
 </InstanceTree>
@@ -56,72 +56,72 @@
 <InstancePath>
 <Uid>link_1-1</Uid>
 </InstancePath>
-<Position>-9.9977012507739986e-14 0.080000000000000446 2.6367796834847611e-16</Position>
-<Axis>1.2498890811230004e-12 -1 -3.4914813388431681e-15</Axis>
+<Position>-9.9977012507739961e-14 0.080000000000000446 2.6367796834847714e-16</Position>
+<Axis>1.2498890811230002e-12 -1 -3.4914813388431807e-15</Axis>
 </ConstraintGeometry>
 </Coincident>
-<Coincident name="Coincident14">
+<Coincident name="Coincident2">
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_1-1</Uid>
 </InstancePath>
-<Position>0 1.8041124150158794e-16 0.070000000000000034</Position>
-<Axis>0 3.4914813388431318e-15 -1.0000000000000002</Axis>
+<Position>0 1.8041124150158794e-16 0.070000000000000062</Position>
+<Axis>-1.1102230246419985e-16 3.4914813388429811e-15 -1.0000000000000004</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_2-1</Uid>
 </InstancePath>
-<Position>-0.22500000000000001 -9.7144514654701197e-16 0.054999999999999993</Position>
-<Axis>0 -3.4914813388431341e-15 1</Axis>
+<Position>-0.22500000000000001 -9.8532293435482643e-16 0.054999999999999979</Position>
+<Axis>0 -3.4914813388431341e-15 0.99999999999999989</Axis>
 </ConstraintGeometry>
 </Coincident>
-<Coincident name="Coincident15">
+<Coincident name="Coincident3">
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_2-1</Uid>
 </InstancePath>
-<Position>0 -1.9428902930940239e-16 0.055000000000000007</Position>
-<Axis>0 -3.4914813388431341e-15 1</Axis>
+<Position>0 -1.9428902930940239e-16 0.054999999999999993</Position>
+<Axis>0 -3.4914813388431341e-15 0.99999999999999989</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_3-1</Uid>
 </InstancePath>
-<Position>-2.4980018054066022e-16 -0.070000000000000007 0</Position>
-<Axis>-3.491481338843131e-15 -1 0</Axis>
+<Position>-2.4980018054066022e-16 -0.069999999999999979 0</Position>
+<Axis>-3.4914813388431349e-15 -0.99999999999999989 0</Axis>
 </ConstraintGeometry>
 </Coincident>
-<Coincident name="Coincident22">
+<Coincident name="Coincident4">
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_3-1</Uid>
 </InstancePath>
-<Position>-6.2450045135165055e-16 0 0.17999999999999997</Position>
-<Axis>-3.4914813388431089e-15 0 1</Axis>
+<Position>-6.2450045135165055e-16 0 0.17999999999999999</Position>
+<Axis>-3.463725763227478e-15 0 1</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_4-1</Uid>
 </InstancePath>
-<Position>-0.0010411046975741245 -0.21946555893979292 -0.015290014396754693</Position>
-<Axis>0.0047322940798823843 0.99757072245360434 0.069500065439792189</Axis>
+<Position>-2.0872192862952943e-13 0.23999999999999994 0</Position>
+<Axis>-8.6960993961326939e-13 1 0</Axis>
 </ConstraintGeometry>
 </Coincident>
-<Coincident name="Coincident23">
+<Coincident name="Coincident5">
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_4-1</Uid>
 </InstancePath>
-<Position>-0.00019099084014922996 -0.0034741151811058524 0.049878793552043638</Position>
-<Axis>0.0038198168029845376 0.069482303622116451 -0.99757587104087264</Axis>
+<Position>3.0198066269804258e-14 0 0.049999999999999996</Position>
+<Axis>-6.039925504186584e-13 0 -1</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
 <InstancePath>
 <Uid>link_5-1</Uid>
 </InstancePath>
-<Position>-0.069999999999999951 2.9143354396410359e-16 0.049999999999999996</Position>
-<Axis>0 0 1</Axis>
+<Position>-0.070000000000000062 2.3592239273284576e-16 0.050000000000000037</Position>
+<Axis>0 0 1.0000000000000002</Axis>
 </ConstraintGeometry>
 </Coincident>
 </Constraints>
@@ -133,9 +133,9 @@
 <ModelUnits mass="kilogram" length="millimeter"/>
 <PartFile name="link_0.SLDPRT" type="SolidWorks Part"/>
 <MassProperties>
-<Mass>0.90998698473334849</Mass>
-<CenterOfMass>-0.00010648151885515581 -1.1863853971137312e-08 -0.028607338883051871</CenterOfMass>
-<Inertia>0.0048622355287144987 0.0023544021989616248 0.0070175810477651531 2.6565977453756491e-10 -6.1846790783743684e-07 -8.64999134162035e-10</Inertia>
+<Mass>0.9099869847333486</Mass>
+<CenterOfMass>-0.00010648151885515577 -1.1863853970890061e-08 -0.028607338883051871</CenterOfMass>
+<Inertia>0.0048622355287144996 0.0023544021989616248 0.007017581047765154 2.6565977452095874e-10 -6.1846790783743811e-07 -8.6499913416216239e-10</Inertia>
 </MassProperties>
 <GeometryFile name="link_0_Default_sldprt.STEP" type="STEP"/>
 <VisualProperties>
@@ -152,7 +152,7 @@
 <MassProperties>
 <Mass>1.3160030993727418</Mass>
 <CenterOfMass>-6.0099262806883327e-10 0.0083553211055538493 0.0090266014173086516</CenterOfMass>
-<Inertia>0.0031911373418172218 0.0021199213031107621 0.0027995915586012466 9.9252048796803991e-05 -4.4295968045647811e-11 1.4648691570115883e-10</Inertia>
+<Inertia>0.0031911373418172218 0.0021199213031107621 0.0027995915586012466 9.9252048796804004e-05 -4.4295968045647811e-11 1.4648691570115886e-10</Inertia>
 </MassProperties>
 <GeometryFile name="link_1_Default_sldprt.STEP" type="STEP"/>
 <VisualProperties>
@@ -197,13 +197,13 @@
 <Shininess>0.3125</Shininess>
 </VisualProperties>
 </Part>
-<Part name="link_4" uid="link_4*:*Default" version="357">
+<Part name="link_4" uid="link_4*:*Default" version="137">
 <ModelUnits mass="kilogram" length="millimeter"/>
 <PartFile name="link_4.SLDPRT" type="SolidWorks Part"/>
 <MassProperties>
-<Mass>1.608590505701762</Mass>
-<CenterOfMass>-0.00071827531989733225 -0.13736178884247305 0.0095756072675203981</CenterOfMass>
-<Inertia>0.0082782154964214077 0.0040969768720065898 0.0062634618021152524 -0.0020043123678931459 -2.9796441770020687e-06 -1.3871001409771012e-05</Inertia>
+<Mass>1.6445190970699819</Mass>
+<CenterOfMass>-2.7474213777959983e-09 0.1520684803369142 0.020211431065598934</CenterOfMass>
+<Inertia>0.0096903838818511757 0.0039461879783390533 0.0078752163436455139 0.0021715328257445872 7.0327846482935363e-10 -2.1071731530888977e-10</Inertia>
 </MassProperties>
 <GeometryFile name="link_4_Default_sldprt.STEP" type="STEP"/>
 <VisualProperties>
