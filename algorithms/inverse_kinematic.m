@@ -6,12 +6,12 @@ function [ang1_i, ang2_i, ang3_i, ang4_i, ang5_i] = inverse_kinematic(xi, yi, zi
 L1 = 0.4;    % distance from link 2 pivot to link 3 pivot
 L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
-
+Z_base = 0.08; % distance from base to link 2 pivot
 
 
 x_ball = xi - R * vxi;
 y_ball = yi - R * vyi;
-z_ball = zi - R * vzi;
+z_ball = zi - R * vzi - Z_base;
 
 ang1_i = atan2(y_ball, x_ball) + pi/2;
 h_dist = sqrt(x_ball ^ 2 + y_ball ^ 2);
@@ -53,8 +53,8 @@ vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
-ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-ang4_i = atan2(vy_local, -vz_local);
+ang5_i = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_i = atan2(vy_local, -vz_local) - pi;
 
 % gimbal lock
 if abs(ang5_i) < 1e-5

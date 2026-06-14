@@ -6,16 +6,18 @@ function [xf, yf, zf, vxf, vyf, vzf] = forward_kinematic(ang1_f, ang2_f, ang3_f,
 L1 = 0.4;    % distance from link 2 pivot to link 3 pivot
 L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
+Z_base = 0.08; % distance from base to link 2 pivot
 
 ang3_abs = ang2_f + ang3_f;
+ang1_f = ang1_f - pi/2;
 
 h_dist = L1 * cos(ang2_f) + L2 * cos(ang3_abs);
-z_ball = L1 * sin(ang2_f) + L2 * sin(ang3_abs);
+z_ball = L1 * sin(ang2_f) + L2 * sin(ang3_abs) + Z_base;
 x_ball = h_dist * cos(ang1_f);
 y_ball = h_dist * sin(ang1_f);
 
 ang23 = ang2_f + ang3_f;
-c1 = cos(ang1_f - pi/2); s1 = sin(ang1_f - pi/2);
+c1 = cos(ang1_f); s1 = sin(ang1_f);
 c23 = cos(-ang23); s23 = sin(-ang23);
 
 R_forearm = [
