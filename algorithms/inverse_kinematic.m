@@ -8,6 +8,12 @@ L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
 Z_base = 0.08; % distance from base to link 2 pivot
 
+persistent prev_ang4 prev_ang5;
+if isempty(prev_ang4)
+    prev_ang4 = 0; 
+    prev_ang5 = 0;
+end
+
 v_mag = sqrt(vxi^2 + vyi^2 + vzi^2);
 if v_mag > 1e-6
     vxi = vxi / v_mag;
@@ -63,17 +69,35 @@ vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
-if vzi > 0
-    ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-    ang4_i = atan2(-vy_local, vz_local);
+
+
+% Option A: No-Flip
+ang5_A = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_A = atan2(vy_local, -vz_local);
+
+% Option B: Flip
+ang5_B = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_B = atan2(-vy_local, vz_local);
+
+% Compare distances
+dist_A = abs(ang4_A - prev_ang4) + abs(ang5_A - prev_ang5);
+dist_B = abs(ang4_B - prev_ang4) + abs(ang5_B - prev_ang5);
+
+if dist_A < dist_B
+    ang4_i = ang4_A;
+    ang5_i = ang5_A;
 else
-   ang5_i = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-    ang4_i = atan2(vy_local, -vz_local); 
+    ang4_i = ang4_B;
+    ang5_i = ang5_B;
 end
 
-% gimbal lock
+% Deadband handling
 if abs(ang5_i) < 1e-3
-    ang4_i = 0;
+    ang4_i = prev_ang4;
 end
+
+% MUST DO THIS AT THE VERY END: Update the memory for the next loop
+prev_ang4 = ang4_i;
+prev_ang5 = ang5_i;
 
 end
