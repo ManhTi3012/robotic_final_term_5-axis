@@ -19,6 +19,12 @@ else
     vzi = -1; 
 end
 
+persistent prev_ang4 prev_ang5; 
+if isempty(prev_ang4)
+    prev_ang4 = 0; 
+    prev_ang5 = 0;
+end
+    
 x_ball = xi - R * vxi;
 y_ball = yi - R * vyi;
 z_ball = zi - R * vzi - Z_base;
@@ -63,12 +69,36 @@ vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
+<<<<<<< Updated upstream
 ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
 ang4_i = atan2(-vy_local, vz_local);
+=======
+% Option A: No-Flip Configuration
+ang5_A = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_A = atan2(vy_local, -vz_local);
 
-% gimbal lock
-if abs(ang5_i) < 1e-3
-    ang4_i = 0;
+% Option B: Flip Configuration
+ang5_B = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_B = atan2(-vy_local, vz_local);
+
+% Compare to previous physical state (requires passing prev_ang4 and prev_ang5 into the function)
+dist_A = abs(ang4_A - prev_ang4) + abs(ang5_A - prev_ang5);
+dist_B = abs(ang4_B - prev_ang4) + abs(ang5_B - prev_ang5);
+
+% Choose the solution that requires less physical motor movement
+if dist_A < dist_B
+    ang4_i = ang4_A;
+    ang5_i = ang5_A;
+else
+    ang4_i = ang4_B;
+    ang5_i = ang5_B;
 end
+>>>>>>> Stashed changes
 
+% gimbal lock deadband
+if abs(ang5_i) < 1e-3
+    ang4_i = prev_ang4; % Hold the previous angle steady instead of snapping to 0
+end
+prev_ang4 = ang4_i;
+prev_ang5 = ang5_i;
 end
