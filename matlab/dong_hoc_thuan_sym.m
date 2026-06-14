@@ -1,14 +1,14 @@
 
 
     syms q1 d1 q2 q3 q4 q5 d1 d2 a2 d3 d4 a5  real; 
-
+    
     
     DH_Table = [
         q1          ,d1    ,0      ,pi/2;
         -q2         ,d2    ,a2     ,pi;
-        q3+pi/2     ,d3    ,0      ,pi/2;
-        q4+pi       ,d4    ,0      ,pi/2;
-        q5+pi/2     ,0     ,a5     ,pi
+        q3+pi/2     ,d3    ,d4      ,pi/2;
+%         pi       ,d4    ,0      ,pi/2;
+%         q5+pi/2     ,0     ,a5     ,pi
     ];
     num_links = size(DH_Table, 1);
     T_0_n = eye(4); 
