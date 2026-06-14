@@ -8,17 +8,20 @@ L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
 Z_base = 0.08; % distance from base to link 2 pivot
 
-ang3_abs = ang2_f + ang3_f;
-ang1_f = ang1_f - pi/2;
 
-h_dist = L1 * cos(ang2_f) + L2 * cos(ang3_abs);
-z_ball = L1 * sin(ang2_f) + L2 * sin(ang3_abs) + Z_base;
-x_ball = h_dist * cos(ang1_f);
-y_ball = h_dist * sin(ang1_f);
+ang1_math = ang1_f + pi/2;
+ang2_math = -ang2_f;
+ang3_math = -ang3_f;
+
+ang3_abs = ang2_math + ang3_math;
+h_dist = L1 * cos(ang2_math) + L2 * cos(ang3_abs);
+z_ball = L1 * sin(ang2_math) + L2 * sin(ang3_abs) + Z_base;
+x_ball = h_dist * cos(ang1_math);
+y_ball = h_dist * sin(ang1_math);
 
 ang23 = ang2_f + ang3_f;
-c1 = cos(ang1_f); s1 = sin(ang1_f);
-c23 = cos(-ang23); s23 = sin(-ang23);
+c1 = cos(ang1_math); s1 = sin(ang1_math);
+c23 = cos(ang23); s23 = sin(ang23);
 
 R_forearm = [
     c1*c23, -s1, c1*s23;
@@ -27,8 +30,8 @@ R_forearm = [
 ];
 
 vx_local = cos(ang5_f);
-vy_local = -sin(ang5_f) * sin(ang4_f);
-vz_local = sin(ang5_f) * cos(ang4_f);
+vy_local = sin(ang5_f) * sin(ang4_f);
+vz_local = -sin(ang5_f) * cos(ang4_f);
 
 V_local = [vx_local; vy_local; vz_local];
 

@@ -8,12 +8,22 @@ L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
 Z_base = 0.08; % distance from base to link 2 pivot
 
+v_mag = sqrt(vxi^2 + vyi^2 + vzi^2);
+if v_mag > 1e-6
+    vxi = vxi / v_mag;
+    vyi = vyi / v_mag;
+    vzi = vzi / v_mag;
+else
+    vxi = 0; 
+    vyi = 0; 
+    vzi = -1; 
+end
 
 x_ball = xi - R * vxi;
 y_ball = yi - R * vyi;
 z_ball = zi - R * vzi - Z_base;
 
-ang1_i = atan2(y_ball, x_ball) + pi/2;
+ang1_i = atan2(y_ball, x_ball) - pi/2;
 h_dist = sqrt(x_ball ^ 2 + y_ball ^ 2);
 
 n_dist = sqrt(z_ball ^ 2 + h_dist ^ 2);
@@ -29,15 +39,14 @@ cos_ang2 = (L1^2 + n_dist^2 - L2^2) / (2 * L1 * n_dist);
 cos_ang2 = max(min(cos_ang2, 1), -1);
 ang2_comp = acos(cos_ang2);
 
-ang2_i = ang_dist + ang2_comp;
-ang3_i = ang3_comp - pi;
+ang2_i = -(ang_dist + ang2_comp);
+ang3_i = -(ang3_comp - pi);
 
 %%%%%%%%%%%%%%%%%%%%%
 
 ang23 = ang2_i + ang3_i;
-
-c1 = cos(ang1_i - pi/2); s1 = sin(ang1_i - pi/2);
-c23 = cos(-ang23); s23 = sin(-ang23);
+c1 = cos(ang1_i + pi/2); s1 = sin(ang1_i + pi/2);
+c23 = cos(ang23); s23 = sin(ang23);
 
 R_forearm = [
     c1*c23, -s1, c1*s23;
@@ -47,17 +56,18 @@ R_forearm = [
 
 % Transform the global tool vector into the local frame of the forearm
 V_global = [vxi; vyi; vzi];
+
 V_local = R_forearm' * V_global; % Transpose acts as inverse for rotation matrices
 
 vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
-ang5_i = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-ang4_i = atan2(vy_local, -vz_local) - pi;
+ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+ang4_i = atan2(-vy_local, vz_local);
 
 % gimbal lock
-if abs(ang5_i) < 1e-5
+if abs(ang5_i) < 1e-3
     ang4_i = 0;
 end
 
