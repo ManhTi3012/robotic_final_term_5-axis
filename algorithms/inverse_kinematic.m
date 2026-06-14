@@ -23,7 +23,7 @@ x_ball = xi - R * vxi;
 y_ball = yi - R * vyi;
 z_ball = zi - R * vzi - Z_base;
 
-ang1_i = atan2(y_ball, x_ball) - pi/2;
+ang1_i = atan2(y_ball, x_ball);
 h_dist = sqrt(x_ball ^ 2 + y_ball ^ 2);
 
 n_dist = sqrt(z_ball ^ 2 + h_dist ^ 2);
@@ -45,7 +45,7 @@ ang3_i = -(ang3_comp - pi);
 %%%%%%%%%%%%%%%%%%%%%
 
 ang23 = ang2_i + ang3_i;
-c1 = cos(ang1_i + pi/2); s1 = sin(ang1_i + pi/2);
+c1 = cos(ang1_i); s1 = sin(ang1_i);
 c23 = cos(ang23); s23 = sin(ang23);
 
 R_forearm = [
@@ -63,8 +63,13 @@ vx_local = V_local(1);
 vy_local = V_local(2);
 vz_local = V_local(3);
 
-ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
-ang4_i = atan2(-vy_local, vz_local);
+if vzi > 0
+    ang5_i = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+    ang4_i = atan2(-vy_local, vz_local);
+else
+   ang5_i = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
+    ang4_i = atan2(vy_local, -vz_local); 
+end
 
 % gimbal lock
 if abs(ang5_i) < 1e-3

@@ -9,7 +9,7 @@ R = 0.07;      % ball joint radius
 Z_base = 0.08; % distance from base to link 2 pivot
 
 
-ang1_math = ang1_f + pi/2;
+ang1_math = ang1_f;
 ang2_math = -ang2_f;
 ang3_math = -ang3_f;
 
