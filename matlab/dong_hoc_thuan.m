@@ -1,4 +1,4 @@
-function [x_E, y_E, z_E] = dong_hoc_thuan(q1, q2, q3, q4, q5)
+function [x_E, y_E, z_E, R_0_n] = dong_hoc_thuan(q1, q2, q3, q4, q5)
     
     d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
     
@@ -23,11 +23,12 @@ function [x_E, y_E, z_E] = dong_hoc_thuan(q1, q2, q3, q4, q5)
                        0,             sin(alpha),             cos(alpha),           d;
                        0,                      0,                      0,           1 ];
         T_0_n = T_0_n * H;
+        
     end
-
+    
     x_E = round(T_0_n(1, 4), 6);
     y_E = round(T_0_n(2, 4), 6);
     z_E = round(T_0_n(3, 4), 6);
-    
+    R_0_n = T_0_n(1:3, 1:3);
     
 end
