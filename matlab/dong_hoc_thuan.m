@@ -3,11 +3,11 @@ function [x_E, y_E, z_E] = dong_hoc_thuan(q1, q2, q3, q4, q5)
     d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
     
     DH_Table = [
-        q1          ,d1    ,0      ,-pi/2;
+        q1          ,d1    ,0      ,pi/2;
         q2          ,d2    ,a2     ,pi;
         q3+pi/2     ,d3    ,0      ,pi/2;
-        q4+pi       ,d4    ,0      ,-pi/2;
-        q5-pi/2     ,0     ,a5     ,0
+        q4+pi       ,d4    ,0      ,pi/2;
+        q5+pi/2     ,0     ,a5     ,pi
     ];
 
     T_0_n = eye(4); 

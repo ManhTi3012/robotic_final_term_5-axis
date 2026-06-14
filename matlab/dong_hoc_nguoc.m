@@ -1,0 +1,31 @@
+function [q1, q2, q3, q4, q5] = dong_hoc_nguoc(x, y, z)
+     
+    syms q1 q2 q3 q4 q5
+    d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
+    
+    DH_Table = [
+        q1          ,d1    ,0      ,-pi/2;
+        q2          ,d2    ,a2     ,pi;
+        q3+pi/2     ,d3    ,0      ,pi/2;
+        q4+pi       ,d4    ,0      ,-pi/2;
+        q5-pi/2     ,0     ,a5     ,0
+    ];
+
+    T_0_n = eye(4); 
+    
+    for i = 1:size(DH_Table, 1)
+        theta = DH_Table(i, 1); 
+        d = DH_Table(i, 2);
+        a = DH_Table(i, 3); 
+        alpha = DH_Table(i, 4);
+
+        H = [ cos(theta), -sin(theta)*cos(alpha),  sin(theta)*sin(alpha), a*cos(theta);
+              sin(theta),  cos(theta)*cos(alpha), -cos(theta)*sin(alpha), a*sin(theta);
+                       0,             sin(alpha),             cos(alpha),           d;
+                       0,                      0,                      0,           1 ];
+        T_0_n = T_0_n * H;
+    end
+
+    
+    
+end
