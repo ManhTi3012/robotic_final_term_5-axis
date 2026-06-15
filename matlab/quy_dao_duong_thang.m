@@ -26,19 +26,9 @@ x_t = A(1) + (s_t / L) * (B(1) - A(1));
 y_t = A(2) + (s_t / L) * (B(2) - A(2));
 z_t = A(3) + (s_t / L) * (B(3) - A(3));
 
-
-vec_AB = (B - A) / norm(B - A);
-u_x = [0; 0; -1]; 
-u_y = cross(vec_AB, u_x);
-
-if norm(u_y) < 1e-6
-    u_y = [0; 1; 0]; 
-else
-    u_y = u_y / norm(u_y);
-end
-u_z = cross(u_x, u_y); 
-R = [u_x, u_y, u_z];
-
+R = [ 0,  1,  0;
+      0,  0,  -1;
+     -1,  0,  0];
 
 figure('Name', 'QUY DAO DUONG THANG VA HUONG KHAU CUOI', 'Color', 'w', 'Position', [100, 100, 900, 700]);
 plot3(x_t, y_t, z_t, 'k-', 'LineWidth', 1.5); hold on;
@@ -46,7 +36,6 @@ plot3(A(1), A(2), A(3), 'ko', 'MarkerSize', 6, 'MarkerFaceColor', 'c');
 plot3(B(1), B(2), B(3), 'ko', 'MarkerSize', 6, 'MarkerFaceColor', 'm');
 text(A(1), A(2), A(3)+0.5, 'A', 'FontWeight', 'bold');
 text(B(1), B(2), B(3)+0.5, 'B', 'FontWeight', 'bold');
-
 
 scale_arrow = 0.4; 
 indices_to_plot = unique([1:10:num_points, num_points]);
