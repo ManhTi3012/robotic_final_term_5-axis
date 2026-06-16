@@ -1,4 +1,4 @@
-function [q1, q2, q3, q4, q5, dq1, dq2, dq3, dq4, dq5] = task_space_line(A, B, vA, vB, t0, tf, t, dir_A, dir_B)
+function [q, dq] = task_space_line(A, B, vA, vB, t0, tf, t, dir_A, dir_B)
     A = A(:);    
     B = B(:);    
     dir_A = dir_A(:); 
@@ -60,14 +60,22 @@ function [q1, q2, q3, q4, q5, dq1, dq2, dq3, dq4, dq5] = task_space_line(A, B, v
         
         
         J = robot_jacobian(q_1, q_2, q_3, q_4, q_5);
-        dq(:, i) = pinv(J) * v_p; 
+        lambda = 0.05; 
+
+        J_dls = (J' * J + lambda^2 * eye(5)) \ J';
+
+        dq(:, i) = J_dls * v_p;
     end
     
    
+    mask_row = active_mask(:)'; 
     for j = 1:5
-        dq(j, :) = dq(j, :) .* active_mask;
+        dq(j, :) = dq(j, :) .* mask_row;
     end
     
     q1 = q(1, :); q2 = q(2, :); q3 = q(3, :); q4 = q(4, :); q5 = q(5, :);
     dq1 = dq(1, :); dq2 = dq(2, :); dq3 = dq(3, :); dq4 = dq(4, :); dq5 = dq(5, :);
+    
+    q = [q1; q2; q3; q4; q5];
+    dq = [dq1; dq2; dq3; dq4; dq5];
 end

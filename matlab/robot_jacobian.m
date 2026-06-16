@@ -27,7 +27,7 @@ function J = robot_jacobian(q1, q2, q3, q4, q5)
                        0,                      0,                      0,           1 ];
         T_curr = T_curr * H;
         T(:, :, i+1) = T_curr; 
-    
+    end
     % V? trí c?a khâu tác ??ng cu?i (End-effector)
     P_e = T(1:3, 4, 6);
     
