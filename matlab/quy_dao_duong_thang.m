@@ -26,8 +26,8 @@ x_t = A(1) + (s_t / L) * (B(1) - A(1));
 y_t = A(2) + (s_t / L) * (B(2) - A(2));
 z_t = A(3) + (s_t / L) * (B(3) - A(3));
 
-R = [ 0,  1,  0;
-      0,  0,  -1;
+R = [ 0,  -1,  0;
+      0,  0,  1;
      -1,  0,  0];
 
 figure('Name', 'QUY DAO DUONG THANG VA HUONG KHAU CUOI', 'Color', 'w', 'Position', [100, 100, 900, 700]);
