@@ -1,7 +1,9 @@
 
-function [x_t, y_t, z_t, q_trajectory] = task_space_line( A, B, vA, vB, T)
+function [q, dq] = task_space_line(A, B, vA, vB, T, dir_A, dir_B)
     A = A(:);    
     B = B(:);    
+    dir_A = dir_A(:); 
+    dir_B = dir_B(:);
              
     L = norm(B - A);
 
@@ -22,21 +24,28 @@ function [x_t, y_t, z_t, q_trajectory] = task_space_line( A, B, vA, vB, T)
     y_t = A(2) + (s_t / L) * (B(2) - A(2));
     z_t = A(3) + (s_t / L) * (B(3) - A(3));
 
-    q_trajectory = zeros(5, length(t));
- 
+    q = zeros(5, length(t));
+    dq = zeros(5, length(t));
+    
     for i = 1:num_points
 
-        xi = x_t(i);
-        yi = y_t(i);
-        zi = z_t(i);
+        x = x_t(i);
+        y = y_t(i);
+        z = z_t(i);
 
-
-        vxi = 0;
-        vyi = 0;
-        vzi = -1;
-
+        ratio = s_t(i) / L; 
+        current_dir = (1 - ratio) * dir_A + ratio * dir_B;
+        current_dir = current_dir / norm(current_dir); 
+        
+        vxi = current_dir(1);
+        vyi = current_dir(2);
+        vzi = current_dir(3);
         [q1, q2, q3, q4, q5] = inverse_kinematic(x, y, z, vxi, vyi, vzi);
 
-        q_trajectory(:, i) = [q1; q2; q3; q4; q5];
+        q(:, i) = [q1; q2; q3; q4; q5];
     end
-
+    dt = T / (num_points - 1);
+    for j = 1:5
+        dq(j, :) = gradient(q(j, :), dt);
+    end
+end
