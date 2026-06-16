@@ -17,11 +17,11 @@ function [q1, q2, q3, q4, q5, dq1, dq2, dq3, dq4, dq5] = task_space_line(A, B, v
     a = M \ V; 
     a0 = a(1); a1 = a(2); a2 = a(3); a3 = a(4);
     
-    % Gi?i h?n th?i gian tính toán trong kho?ng [t0, tf]
+
     t_calc = max(t0, min(t, tf));
     s_t = a3*t_calc.^3 + a2*t_calc.^2 + a1*t_calc + a0;
 
-    % B? .* active_mask ?? gi? nguyên v? trí khâu cu?i t?i B khi t > tf
+
     x_t = A(1) + (s_t / L) * (B(1) - A(1));
     y_t = A(2) + (s_t / L) * (B(2) - A(2));
     z_t = A(3) + (s_t / L) * (B(3) - A(3));
@@ -35,7 +35,6 @@ function [q1, q2, q3, q4, q5, dq1, dq2, dq3, dq4, dq5] = task_space_line(A, B, v
         y = y_t(i);
         z = z_t(i);
 
-        % Khi t > tf, s_t(i) = L, ratio = 1, t? ??ng gi? h??ng c?a ?i?m B
         ratio = s_t(i) / L; 
         current_dir = (1 - ratio) * dir_A + ratio * dir_B;
         current_dir = current_dir / norm(current_dir); 
@@ -58,7 +57,7 @@ function [q1, q2, q3, q4, q5, dq1, dq2, dq3, dq4, dq5] = task_space_line(A, B, v
         dq = zeros(5, 1); 
     end
     
-    % Ép v?n t?c góc v? 0 m?t cách an toàn n?u th?i gian n?m ngoài [t0, tf]
+    
     for j = 1:5
         dq(j, :) = dq(j, :) .* active_mask;
     end
