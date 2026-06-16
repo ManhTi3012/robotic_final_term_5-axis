@@ -1,5 +1,5 @@
 
-function [x, y, z] = task_space_line( A, B, vA, vB, T)
+function [x_t, y_t, z_t, q_trajectory] = task_space_line( A, B, vA, vB, T)
     A = A(:);    
     B = B(:);    
              
