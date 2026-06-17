@@ -1,85 +1,103 @@
-function [q, dq] = task_space_line_2(A, B, vA, vB, t0, tf, t, dir_A, dir_B)
-    % C?u hình ??u vào cho Simulink (t là s? vô h??ng 1x1)
-    A = A(:); B = B(:); dir_A = dir_A(:); dir_B = dir_B(:);
+function [q, dq] = task_space_line_2(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
+    A = A(:);    
+    B = B(:);    
+    dir_A = dir_A(:); 
+    dir_B = dir_B(:);
+             
     L = norm(B - A);
+    active_mask = (t >= t0) & (t <= tf);
 
-    % 1. Tính toán qu? ??o chu?n hóa t?i th?i ?i?m t hi?n t?i
-    dt_total = tf - t0;
-    t_calc = max(t0, min(t, tf));
-    tau = (t_calc - t0) / dt_total;
+    % Tính b??c th?i gian dt ph?c v? tích phân s? h?c
+    if length(t) > 1
+        dt = t(2) - t(1);
+    else
+        dt = 0.01; % Giá tr? m?c ??nh n?u vector th?i gian quá ng?n
+    end
 
-    vA_tau = vA * dt_total;
-    vB_tau = vB * dt_total;
+    M = [1,  t0,  t0^2,   t0^3,    t0^4,     t0^5;
+         0,  1,   2*t0,   3*t0^2,  4*t0^3,   5*t0^4;
+         0,  0,   2,      6*t0,    12*t0^2,  20*t0^3;  
+         1,  tf,  tf^2,   tf^3,    tf^4,     tf^5;
+         0,  1,   2*tf,   3*tf^2,  4*tf^3,   5*tf^4;
+         0,  0,   2,      6*tf,    12*tf^2,  20*tf^3];
 
-    a0 = 0; a1 = vA_tau;
-    a2 = 3*L - 2*vA_tau - vB_tau;
-    a3 = -2*L + vA_tau + vB_tau;
-
-    s_t = a3*tau^3 + a2*tau^2 + a1*tau + a0;
-    ds_t = (3*a3*tau^2 + 2*a2*tau + a1) / dt_total;
-
-    % 2. T?a ?? và v?n t?c thao tác
-    x = A(1) + (s_t / L) * (B(1) - A(1));
-    y = A(2) + (s_t / L) * (B(2) - A(2));
-    z = A(3) + (s_t / L) * (B(3) - A(3));
-
-    ratio = s_t / L;
-    d_ratio = ds_t / L;
+    V = [0; vA; aA; L; vB; aB];
+    a = M \ V; 
     
-    dir_t = (1 - ratio) * dir_A + ratio * dir_B;
-    norm_dir = norm(dir_t);
-    u_t = dir_t / norm_dir;
-
-    d_dir_t = d_ratio * (dir_B - dir_A);
-    dot_product = dot(d_dir_t, u_t);
-    du_t = (d_dir_t - dot_product * u_t) / norm_dir;
-    w = cross(u_t, du_t);
-
+    t_calc = max(t0, min(t, tf));
+    
+    s_t   = a(1) + a(2)*t_calc + a(3)*t_calc.^2 + a(4)*t_calc.^3 + a(5)*t_calc.^4 + a(6)*t_calc.^5;
+    ds_t  = (a(2) + 2*a(3)*t_calc + 3*a(4)*t_calc.^2 + 4*a(5)*t_calc.^3 + 5*a(6)*t_calc.^4) .* active_mask;
+    dds_t = (2*a(3) + 6*a(4)*t_calc + 12*a(5)*t_calc.^2 + 20*a(6)*t_calc.^3) .* active_mask;
+   
     vx_t = (ds_t / L) * (B(1) - A(1));
     vy_t = (ds_t / L) * (B(2) - A(2));
     vz_t = (ds_t / L) * (B(3) - A(3));
 
-    v_p = [vx_t; vy_t; vz_t; w(1); w(2); w(3)];
-
-    % 3. X? lý Jacobian v?i bi?n l?u tr? (Persistent variables)
-    % Các bi?n này s? "nh?" giá tr? c?a b??c th?i gian tr??c ?ó
-    persistent q_prev t_prev dq_prev;
-
-    % Kh?i t?o nghi?m IK g?c t?i t = 0 ho?c khi reset mô ph?ng
-    if isempty(q_prev) || t <= t0
-        [q1_ik, q2_ik, q3_ik, q4_ik, q5_ik] = inverse_kinematic(x, y, z, u_t(1), u_t(2), u_t(3));
-        q_prev = [q1_ik; q2_ik; q3_ik; q4_ik; q5_ik];
-        dq_prev = zeros(5, 1);
-        t_prev = t0;
-    end
-
-    % Tính kho?ng th?i gian gi?a 2 b??c Simulink
-    dt = t - t_prev;
+    num_points = length(t);
+    q = zeros(5, num_points);
+    dq = zeros(5, num_points);
+    ddq = zeros(5, num_points);
     
-    % N?i suy góc kh?p q hi?n t?i t? v?n t?c b??c tr??c
-    if dt > 0
-        q_curr = q_prev + dq_prev * dt;
-    else
-        q_curr = q_prev;
+    for i = 1:num_points
+        
+        % Tính toán các thông s? ??ng h?c không gian t?i b??c i
+        x = A(1) + (s_t(i) / L) * (B(1) - A(1));
+        y = A(2) + (s_t(i) / L) * (B(2) - A(2));
+        z = A(3) + (s_t(i) / L) * (B(3) - A(3));
+
+        ratio = s_t(i) / L; 
+        d_ratio = ds_t(i) / L; 
+        
+        dir_t = (1 - ratio) * dir_A + ratio * dir_B;
+        norm_dir = norm(dir_t);
+        u_t = dir_t / norm_dir; 
+        
+        % -----------------------------------------------------------------
+        % THAY ??I C?T LÕI: Xác ??nh góc kh?p q(:, i)
+        % -----------------------------------------------------------------
+        if i == 1
+            % ?i?m ??u tiên: B?t bu?c dùng ??ng h?c ngh?ch ?? l?y tr?ng thái g?c
+            [q_1, q_2, q_3, q_4, q_5] = inverse_kinematic(x, y, z, u_t(1), u_t(2), u_t(3));
+            q(:, i) = [q_1; q_2; q_3; q_4; q_5];
+        else
+            % T? ?i?m th? 2: Tích phân Euler t? góc kh?p và v?n t?c kh?p c?a b??c tr??c
+            q(:, i) = q(:, i-1) + dq(:, i-1) * dt;
+        end
+        
+        % Trích xu?t giá tr? kh?p hi?n t?i ?? tính toán ma tr?n Jacobian
+        q_1 = q(1, i); q_2 = q(2, i); q_3 = q(3, i); q_4 = q(4, i); q_5 = q(5, i);
+        % -----------------------------------------------------------------
+        
+        % Tính v?n t?c góc c?a end-effector
+        d_dir_t = d_ratio * (dir_B - dir_A);
+        dot_product = dot(d_dir_t, u_t);
+        du_t = (d_dir_t - dot_product * u_t) / norm_dir;
+        w = cross(u_t, du_t);
+        
+        % T?o vector v?n t?c không gian 6x1
+        v_p = [vx_t(i); vy_t(i); vz_t(i); w(1); w(2); w(3)]; 
+        
+        % Tính Jacobian d?a trên c?u hình q v?a c?p nh?t
+        J = robot_jacobian(q_1, q_2, q_3, q_4, q_5);
+        lambda = 0.05; 
+
+        % Gi?i DLS ngh?ch ??o Jacobian ?? tìm dq
+        J_dls = (J' * J + lambda^2 * eye(5)) \ J';
+        dq(:, i) = J_dls * v_p;
     end
-
-    % Tính Jacobian d?a trên q_curr và tìm dq m?i
-    J = robot_jacobian(q_curr(1), q_curr(2), q_curr(3), q_curr(4), q_curr(5));
-    lambda = 0.05;
-    J_dls = (J' * J + lambda^2 * eye(5)) \ J';
-    dq = J_dls * v_p;
-
-    % N?u n?m ngoài vùng [t0, tf] thì tri?t tiêu v?n t?c
-    if t < t0 || t > tf
-        dq = zeros(5, 1);
+    
+    % Tính gia t?c kh?p ddq b?ng ??o hàm s? h?c c?a dq theo th?i gian t
+    if num_points > 1
+        for j = 1:5
+            ddq(j, :) = gradient(dq(j, :), t);
+        end
     end
-
-    % C?p nh?t bi?n l?u tr? cho b??c ti?p theo
-    if dt > 0
-        q_prev = q_curr;
-        dq_prev = dq;
-        t_prev = t;
+   
+    % Áp d?ng active_mask ?? ép dq và ddq b?ng 0 khi ngoài kho?ng t0 -> tf
+    mask_row = active_mask(:)'; 
+    for j = 1:5
+        dq(j, :) = dq(j, :) .* mask_row;
+        ddq(j, :) = ddq(j, :) .* mask_row;
     end
-
-    q = q_curr;
 end
