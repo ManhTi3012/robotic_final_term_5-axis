@@ -1,4 +1,4 @@
-function J_a = robot_jacobian(q1, q2, q3, q4, q5)
+function J_dir = robot_jacobian(q1, q2, q3, q4, q5)
   
     d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
     
@@ -30,44 +30,31 @@ function J_a = robot_jacobian(q1, q2, q3, q4, q5)
 
     P_e = T(1:3, 4, 6);
     
-    J_g = zeros(6, 5);
+    J_v = zeros(3, 5);
+    J_w = zeros(3, 5);
+    
     for i = 1:5
-        
         Z_i_minus_1 = T(1:3, 3, i);
         P_i_minus_1 = T(1:3, 4, i);
         
-        J_v = cross(Z_i_minus_1, (P_e - P_i_minus_1));
-        J_w = Z_i_minus_1;                       
+        J_v(:, i) = cross(Z_i_minus_1, (P_e - P_i_minus_1));
+        J_w(:, i) = Z_i_minus_1;                       
         
         if i == 2
-            J_v = -J_v;
-            J_w = -J_w;
+            J_v(:, i) = -J_v(:, i);
+            J_w(:, i) = -J_w(:, i);
         end
-        
-        J_g(:, i) = [J_v; J_w];
     end
     
-    % Trích xu?t vector h??ng u c?a khâu cu?i (L?y tr?c X - c?t 1)
     u = T(1:3, 1, 6); 
     
-    ux = u(1);
-    uy = u(2);
-    uz = u(3);
-    
-    xy_sq = ux^2 + uy^2;
-    xy_norm = sqrt(xy_sq);
-    
-    if xy_sq > 1e-6
-        M = [ -(ux*uz)/xy_sq,   -(uy*uz)/xy_sq,  1;
-               uy/xy_norm,       -ux/xy_norm,     0 ];
-    else
-        M = zeros(2, 3);
-    end
-    
-    J_v_all = J_g(1:3, :);
-    J_w_all = J_g(4:6, :);
-    
-    J_a = [J_v_all; 
-           M * J_w_all];
-           
+
+    S_u = [    0,  -u(3),   u(2);
+             u(3),     0,  -u(1);
+            -u(2),  u(1),     0 ];
+
+    J_u = -S_u * J_w;
+
+    J_dir = [J_v; 
+             J_u];
 end
