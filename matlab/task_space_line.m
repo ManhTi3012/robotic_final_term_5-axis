@@ -40,6 +40,26 @@ function [q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B
     num_points = length(t);
     q = zeros(5, num_points);
     dq = zeros(5, num_points);
+    
+    dir_A = dir_A / norm(dir_A);
+    dir_B = dir_B / norm(dir_B);
+
+    
+    cos_theta = dot(dir_A, dir_B);
+    cos_theta = max(min(cos_theta, 1), -1); 
+    theta = acos(cos_theta);
+
+    if abs(theta) < 1e-6
+        k = [0; 0; 1]; 
+        theta = 0;
+    elseif abs(theta - pi) < 1e-6
+        k = cross(dir_A, [1; 0; 0]);
+        if norm(k) < 1e-6, k = cross(dir_A, [0; 1; 0]); end
+        k = k / norm(k);
+    else
+        k = cross(dir_A, dir_B);
+        k = k / norm(k); 
+    end
     J_dls = zeros(5, 6); 
     J = zeros(6, 5);
     v_p = zeros(6, 1);
@@ -53,21 +73,17 @@ function [q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B
         ratio = s_t(i) / L; 
         d_ratio = ds_t(i) / L; 
         
-        dir_t = (1 - ratio) * dir_A + ratio * dir_B;
-        norm_dir = norm(dir_t);
-        u_t = dir_t / norm_dir; 
         
+        alpha = ratio * theta;
+        u_t = dir_A * cos(alpha) + cross(k, dir_A) * sin(alpha);
+        u_t = u_t / norm(u_t); 
         
         [q_1, q_2, q_3, q_4, q_5] = inverse_kinematic(x, y, z, u_t(1), u_t(2), u_t(3));
         q(:, i) = [q_1; q_2; q_3; q_4; q_5];
         
-       
-        d_dir_t = d_ratio * (dir_B - dir_A);
-        dot_product = dot(d_dir_t, u_t);
-        du_t = (d_dir_t - dot_product * u_t) / norm_dir;
-        w = cross(u_t, du_t);
+        w = d_ratio * theta * k;
         
-        v_p = [vx_t(i); vy_t(i); vz_t(i); w(1); w(2); w(3)]; 
+        v_p = [vx_t(i); vy_t(i); vz_t(i); w(1); w(2); w(3)];
         
         J = robot_jacobian(q_1, q_2, q_3, q_4, q_5);
 

@@ -20,7 +20,7 @@ clc; clear; close all;
 
 % 1. Thi?t l?p các thông s? ??u vào
 A = [0.3; 0.1; 0.2];     % T?a ?? ?i?m b?t ??u (x, y, z) - Thay ??i cho phù h?p workspace
-B = [0.3; 0.1; 0.2];    % T?a ?? ?i?m k?t thúc (x, y, z)
+B = [0.3; 0.1; 0.6];    % T?a ?? ?i?m k?t thúc (x, y, z)
 vA = 0; vB = 0;          % V?n t?c t?i t0 và tf
 aA = 0; aB = 0;          % Gia t?c t?i t0 và tf
 
@@ -34,7 +34,7 @@ dir_B = [0; 0; -1];      % H??ng c?a end-effector t?i B
 
 % 2. G?i hàm tính toán qu? ??o
 disp('?ang tính toán qu? ??o trong không gian công tác...');
-[q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B);
+[q, dq] = task_space_line_2(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B);
 
 % 3. V? ?? th?
 disp('?ang v? ?? th?...');
