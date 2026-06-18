@@ -5,10 +5,7 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
     dir_B = dir_B(:);
              
     L = norm(B - A);
-    num_points = length(t);
     
-    active_mask = (t >= t0) & (t <= tf);
-
     M = [1,  t0,  t0^2,   t0^3,    t0^4,     t0^5;
          0,  1,   2*t0,   3*t0^2,  4*t0^3,   5*t0^4;
          0,  0,   2,      6*t0,    12*t0^2,  20*t0^3;  
@@ -25,8 +22,7 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
   
     num_points = length(t);
     q = zeros(5, num_points);
-    dq = zeros(5, num_points);
-    
+
     dir_A = dir_A / norm(dir_A);
     dir_B = dir_B / norm(dir_B);
 
@@ -53,7 +49,6 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
         z = A(3) + (s_t(i) / L) * (B(3) - A(3));
 
         ratio = s_t(i) / L; 
-        d_ratio = ds_t(i) / L; 
         
         alpha = ratio * theta;
         u_t = dir_A * cos(alpha) + cross(k, dir_A) * sin(alpha);
@@ -61,7 +56,7 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
         
         [q_1, q_2, q_3, q_4, q_5] = inverse_kinematic(x, y, z, u_t(1), u_t(2), u_t(3));
         q(:, i) = [q_1; q_2; q_3; q_4; q_5];
- 
+    end
     q1 = q(1, :); q2 = q(2, :); q3 = q(3, :); q4 = q(4, :); q5 = q(5, :);
     
     q = [q1; q2; q3; q4; q5];
