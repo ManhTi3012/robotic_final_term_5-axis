@@ -1,17 +1,17 @@
 [x, y, z, R] = dong_hoc_thuan(0, 0, 0, 0, 0)
-[xf, yf, zf, vxf, vyf, vzf] = forward_kinematic(0, -pi/2, 0, 0, 0)
+% [xf, yf, zf, vxf, vyf, vzf] = forward_kinematic(0, -pi/2, 0, 0, 0)
 % 1. ??t v? trí mong mu?n (x, y, z)
-p_E_mong_muon = [0.87; 0; 0.08];
-
-R_E_mong_muon = [1 , -0 , -0;
-                 0 , 0 , -1;
-                 0 , 1 , 0];
-
-
-q_ket_qua = dong_hoc_nguoc(p_E_mong_muon, R_E_mong_muon);
-
-
-disp(q_ket_qua);
+% p_E_mong_muon = [0.87; 0; 0.08];
+% 
+% R_E_mong_muon = [1 , -0 , -0;
+%                  0 , 0 , -1;
+%                  0 , 1 , 0];
+% 
+% 
+% q_ket_qua = dong_hoc_nguoc(p_E_mong_muon, R_E_mong_muon);
+% 
+% 
+% disp(q_ket_qua);
 % ==========================================
 % FILE: test.m
 % M?c ?ích: Ki?m tra qu? ??o và v? ?? th? q, dq, ddq
@@ -20,7 +20,7 @@ clc; clear; close all;
 
 % 1. Thi?t l?p các thông s? ??u vào
 A = [0.3; 0.1; 0.2];     % T?a ?? ?i?m b?t ??u (x, y, z) - Thay ??i cho phù h?p workspace
-B = [0.4; -0.1; 0.3];    % T?a ?? ?i?m k?t thúc (x, y, z)
+B = [0.3; 0.1; 0.2];    % T?a ?? ?i?m k?t thúc (x, y, z)
 vA = 0; vB = 0;          % V?n t?c t?i t0 và tf
 aA = 0; aB = 0;          % Gia t?c t?i t0 và tf
 

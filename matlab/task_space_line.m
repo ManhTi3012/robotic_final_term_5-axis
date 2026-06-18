@@ -5,6 +5,17 @@ function [q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B
     dir_B = dir_B(:);
              
     L = norm(B - A);
+    num_points = length(t);
+    
+    if L < 1e-6
+        [q_1, q_2, q_3, q_4, q_5] = inverse_kinematic(A(1), A(2), A(3), dir_A(1), dir_A(2), dir_A(3));
+        
+        q = repmat([q_1; q_2; q_3; q_4; q_5], 1, num_points);
+        
+        dq = zeros(5, num_points);
+        
+        return; 
+    end
     active_mask = (t >= t0) & (t <= tf);
 
     M = [1,  t0,  t0^2,   t0^3,    t0^4,     t0^5;
@@ -64,8 +75,11 @@ function [q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B
         lambda = 0.05;
         J_dls = (J' * J + lambda^2 * eye(5)) \ J';
         dq(:, i) = J_dls * v_p;
+        if abs(q_5) < 1e-3
+            dq(4, i) = 0;
+        end
     end
-      
+    
     mask_row = active_mask(:)'; 
     for j = 1:5
         dq(j, :) = dq(j, :) .* mask_row;
