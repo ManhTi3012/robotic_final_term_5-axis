@@ -1,4 +1,4 @@
-function [x_E, y_E, z_E, R_0_n] = dong_hoc_thuan(q1, q2, q3, q4, q5)
+function X = dong_hoc_thuan(q1, q2, q3, q4, q5)
     
     d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
     

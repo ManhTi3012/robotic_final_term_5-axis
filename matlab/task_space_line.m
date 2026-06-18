@@ -26,22 +26,6 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
     dir_A = dir_A / norm(dir_A);
     dir_B = dir_B / norm(dir_B);
 
-    cos_theta = dot(dir_A, dir_B);
-    cos_theta = max(min(cos_theta, 1), -1); 
-    theta = acos(cos_theta);
-
-    if abs(theta) < 1e-6
-        k = [0; 0; 1]; 
-        theta = 0;
-    elseif abs(theta - pi) < 1e-6
-        k = cross(dir_A, [1; 0; 0]);
-        if norm(k) < 1e-6, k = cross(dir_A, [0; 1; 0]); end
-        k = k / norm(k);
-    else
-        k = cross(dir_A, dir_B);
-        k = k / norm(k); 
-    end
-
     for i = 1:num_points
        
         x = A(1) + (s_t(i) / L) * (B(1) - A(1));
@@ -49,11 +33,10 @@ function [q] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B)
         z = A(3) + (s_t(i) / L) * (B(3) - A(3));
 
         ratio = s_t(i) / L; 
-        
-        alpha = ratio * theta;
-        u_t = dir_A * cos(alpha) + cross(k, dir_A) * sin(alpha);
-        u_t = u_t / norm(u_t); 
-        
+        dir_t = (1 - ratio) * dir_A + ratio * dir_B;
+        norm_dir = norm(dir_t);
+        u_t = dir_t / norm_dir; 
+ 
         [q_1, q_2, q_3, q_4, q_5] = inverse_kinematic(x, y, z, u_t(1), u_t(2), u_t(3));
         q(:, i) = [q_1; q_2; q_3; q_4; q_5];
     end
