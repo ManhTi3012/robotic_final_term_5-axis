@@ -1,5 +1,5 @@
 function J = robot_jacobian(q1, q2, q3, q4, q5)
-    % Kh?i t?o thông s? d?a trên file dong_hoc_thuan.m
+  
     d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
     
     DH_Table = [
@@ -28,7 +28,7 @@ function J = robot_jacobian(q1, q2, q3, q4, q5)
         T_curr = T_curr * H;
         T(:, :, i+1) = T_curr; 
     end
-    % V? trí c?a khâu tác ??ng cu?i (End-effector)
+
     P_e = T(1:3, 4, 6);
     
     J = zeros(6, 5);
@@ -36,14 +36,11 @@ function J = robot_jacobian(q1, q2, q3, q4, q5)
         
         Z_i_minus_1 = T(1:3, 3, i);
         
-        % V? trí g?c t?a ?? c?a kh?p th? i
         P_i_minus_1 = T(1:3, 4, i);
         
-        % Tính các c?t c?a ma tr?n Jacobian cho kh?p quay (Revolute joint)
-        J_v = cross(Z_i_minus_1, (P_e - P_i_minus_1)); % Ph?n t?nh ti?n
-        J_w = Z_i_minus_1;                           % Ph?n góc
+        J_v = cross(Z_i_minus_1, (P_e - P_i_minus_1));
+        J_w = Z_i_minus_1;                       
         
-        % Chú ý: Vì q2 trong b?ng DH b? nhân v?i -1, ta c?n ??o chi?u c?t 2
         if i == 2
             J_v = -J_v;
             J_w = -J_w;

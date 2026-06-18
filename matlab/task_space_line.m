@@ -65,8 +65,7 @@ function [q, dq] = task_space_line(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B
         J_dls = (J' * J + lambda^2 * eye(5)) \ J';
         dq(:, i) = J_dls * v_p;
     end
-    
-   
+      
     mask_row = active_mask(:)'; 
     for j = 1:5
         dq(j, :) = dq(j, :) .* mask_row;
