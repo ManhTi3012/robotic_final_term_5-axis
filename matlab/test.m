@@ -1,77 +1,131 @@
-[x, y, z, R] = dong_hoc_thuan(0, 0, 0, 0, 0)
-% [xf, yf, zf, vxf, vyf, vzf] = forward_kinematic(0, -pi/2, 0, 0, 0)
-% 1. ??t v? trí mong mu?n (x, y, z)
-% p_E_mong_muon = [0.87; 0; 0.08];
-% 
-% R_E_mong_muon = [1 , -0 , -0;
-%                  0 , 0 , -1;
-%                  0 , 1 , 0];
-% 
-% 
-% q_ket_qua = dong_hoc_nguoc(p_E_mong_muon, R_E_mong_muon);
-% 
-% 
-% disp(q_ket_qua);
-% ==========================================
-% FILE: test.m
-% M?c ?ích: Ki?m tra qu? ??o và v? ?? th? q, dq, ddq
-% ==========================================
 clc; clear; close all;
 
-% 1. Thi?t l?p các thông s? ??u vào
-A = [0.3; 0.1; 0.2];     % T?a ?? ?i?m b?t ??u (x, y, z) - Thay ??i cho phù h?p workspace
-B = [0.3; 0.1; 0.6];    % T?a ?? ?i?m k?t thúc (x, y, z)
-vA = 0; vB = 0;          % V?n t?c t?i t0 và tf
-aA = 0; aB = 0;          % Gia t?c t?i t0 và tf
+% ==========================================
+% 1. INITIALIZE INPUT PARAMETERS
+% ==========================================
+% Spatial coordinates (Ensure they are within the robot leg's workspace)
+A = [0.2; 0.1; -0];    % Start point (x, y, z) in meters
+B = [0.3; 0.2; -0];    % End point (x, y, z) in meters
 
-t0 = 0;                  % Th?i gian b?t ??u (s)
-tf = 5;                  % Th?i gian k?t thúc (s)
-dt = 0.01;               % B??c th?i gian
-t = t0:dt:tf;            % Vector th?i gian
+dir_A = [0; 0; -1];    % End-effector orientation at point A
+dir_B = [0; 0; -1];    % End-effector orientation at point B
 
-dir_A = [0; 0; -1];      % H??ng c?a end-effector t?i A (ví d?: h??ng xu?ng tr?c z)
-dir_B = [0; 0; -1];      % H??ng c?a end-effector t?i B
+% Kinematic parameters (7-Phase S-Curve)
+v_max = 0.05;  % m/s   - Maximum constant feedrate
+a_max = 0.2;   % m/s^2 - Maximum acceleration
+j_max = 1;     % m/s^3 - Jerk limit to prevent mechanical vibrations
+dt = 0.01;     % s     - Sampling time (10ms)
 
-% 2. G?i hàm tính toán qu? ??o
-disp('?ang tính toán qu? ??o trong không gian công tác...');
-[q, dq] = task_space_line_2(A, B, vA, vB, aA, aB, t0, tf, t, dir_A, dir_B);
+% ==========================================
+% 2. CALL TRAJECTORY PLANNING FUNCTION
+% ==========================================
+% (Ensure task_space_line_jerk7.m and inverse_kinematic.m are in the same directory)
+[q, t_out, s_t] = task_space_line_trap(A, B, v_max, a_max, dt, dir_A, dir_B)
 
-% 3. V? ?? th?
-disp('?ang v? ?? th?...');
+% ==========================================
+% 3. CALCULATE JOINT VELOCITY & ACCELERATION
+% ==========================================
+% Calculate joint velocities (dq/dt)
+dq = diff(q, 1, 2) / dt;
+t_vel = t_out(1:end-1);
 
-% Màu s?c cho 5 kh?p ?? d? phân bi?t
-colors = lines(5);
-joint_labels = {'Kh?p 1', 'Kh?p 2', 'Kh?p 3', 'Kh?p 4', 'Kh?p 5'};
+% Calculate joint accelerations (d^2q/dt^2)
+ddq = diff(dq, 1, 2) / dt;
+t_acc = t_out(1:end-2);
 
-figure('Name', 'Thông s? các kh?p Robot', 'Position', [100, 100, 900, 700]);
+% ==========================================
+% 4. PLOT JOINT SPACE KINEMATICS
+% ==========================================
 
-% --- ?? th? V? trí kh?p (q) ---
-subplot(3, 1, 1);
-hold on; grid on;
+% --- Figure 1: Joint Position Graphs q(t) ---
+figure('Name', 'Joint Positions', 'Position', [100, 100, 800, 600]);
+sgtitle('Joint Positions q(t)');
 for i = 1:5
-    plot(t, q(i, :), 'LineWidth', 1.5, 'Color', colors(i,:));
+    subplot(5, 1, i);
+    plot(t_out, q(i, :), 'LineWidth', 1.5, 'Color', 'b');
+    ylabel(['q_', num2str(i), ' (rad)']);
+    grid on;
+    if i == 5
+        xlabel('Time t (s)');
+    end
 end
-title('V? trí các kh?p (q)');
-ylabel('Góc (rad)');
-legend(joint_labels, 'Location', 'best');
 
-% --- ?? th? V?n t?c kh?p (dq) ---
-subplot(3, 1, 2);
-hold on; grid on;
+% --- Figure 2: Joint Velocity Graphs dq(t) ---
+figure('Name', 'Joint Velocities', 'Position', [150, 150, 800, 600]);
+sgtitle('Joint Velocities dq(t)');
 for i = 1:5
-    plot(t, dq(i, :), 'LineWidth', 1.5, 'Color', colors(i,:));
+    subplot(5, 1, i);
+    plot(t_vel, dq(i, :), 'LineWidth', 1.5, 'Color', 'r');
+    ylabel(['dq_', num2str(i), ' (rad/s)']);
+    grid on;
+    if i == 5
+        xlabel('Time t (s)');
+    end
 end
-title('V?n t?c các kh?p (dq)');
-ylabel('V?n t?c (rad/s)');
 
-% --- ?? th? Gia t?c kh?p (ddq) ---
-subplot(3, 1, 3);
-hold on; grid on;
+% --- Figure 3: Joint Acceleration Graphs ddq(t) ---
+% You will see continuous acceleration profiles instead of step jumps
+figure('Name', 'Joint Accelerations', 'Position', [200, 200, 800, 600]);
+sgtitle('Joint Accelerations ddq(t)');
 for i = 1:5
-    plot(t, ddq(i, :), 'LineWidth', 1.5, 'Color', colors(i,:));
+    subplot(5, 1, i);
+    plot(t_acc, ddq(i, :), 'LineWidth', 1.5, 'Color', 'm');
+    ylabel(['ddq_', num2str(i), ' (rad/s^2)']);
+    grid on;
+    if i == 5
+        xlabel('Time t (s)');
+    end
 end
-title('Gia t?c các kh?p (ddq)');
-xlabel('Th?i gian t (s)');
-ylabel('Gia t?c (rad/s^2)');
 
-disp('Hoàn t?t!');
+disp('Trajectory planned and plotted successfully!');
+
+% ==========================================
+% 5. CALCULATE & PLOT TASK SPACE KINEMATICS
+% ==========================================
+
+% --- 5.1. Numerical Differentiation ---
+% Translation Velocity (Task Space Feedrate)
+v_task = diff(s_t) / dt;
+t_v = t_out(1:end-1);
+
+% Translation Acceleration (Task Space Acceleration)
+a_task = diff(v_task) / dt;
+t_a = t_out(1:end-2);
+
+% Translation Jerk (Task Space Jerk)
+j_task = diff(a_task) / dt;
+t_j = t_out(1:end-3);
+
+% --- 5.2. Plot Task Space Profiles ---
+figure('Name', 'Task Space Kinematics Profile (S-Curve 7-Phase)', 'Position', [350, 50, 800, 950]);
+
+% 1. Position Profile
+subplot(4, 1, 1);
+plot(t_out, s_t, 'LineWidth', 2, 'Color', '#7E2F8E');
+title('1. Task Space Position');
+ylabel('Position s (m)');
+grid on;
+
+% 2. Velocity Profile
+subplot(4, 1, 2);
+plot(t_v, v_task, 'LineWidth', 2, 'Color', '#D95319');
+title('2. Task Space Velocity (Feedrate)');
+ylabel('Velocity v (m/s)');
+grid on;
+ylim([0, v_max * 1.2]);
+
+% 3. Acceleration Profile
+subplot(4, 1, 3);
+plot(t_a, a_task, 'LineWidth', 2, 'Color', '#0072BD');
+title('3. Task Space Acceleration');
+ylabel('Acceleration a (m/s^2)');
+grid on;
+ylim([-a_max * 1.2, a_max * 1.2]);
+
+% 4. Jerk Profile
+subplot(4, 1, 4);
+plot(t_j, j_task, 'LineWidth', 2, 'Color', '#EDB120');
+title('4. Task Space Jerk');
+xlabel('Time t (s)');
+ylabel('Jerk j (m/s^3)');
+grid on;
