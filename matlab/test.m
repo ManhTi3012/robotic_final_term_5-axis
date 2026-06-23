@@ -11,16 +11,16 @@ dir_A = [0; 0; -1];    % End-effector orientation at point A
 dir_B = [0; 0; -1];    % End-effector orientation at point B
 
 % Kinematic parameters (7-Phase S-Curve)
-v_max = 0.05;  % m/s   - Maximum constant feedrate
-a_max = 0.2;   % m/s^2 - Maximum acceleration
-j_max = 1;     % m/s^3 - Jerk limit to prevent mechanical vibrations
-dt = 0.01;     % s     - Sampling time (10ms)
+v_max = 0.02;  % m/s   - Maximum constant feedrate
+a_max = 0.1;   % m/s^2 - Maximum acceleration
+j_max = 1.5;     % m/s^3 - Jerk limit to prevent mechanical vibrations
+dt = 0.001;     % s     - Sampling time (10ms)
 
 % ==========================================
 % 2. CALL TRAJECTORY PLANNING FUNCTION
 % ==========================================
 % (Ensure task_space_line_jerk7.m and inverse_kinematic.m are in the same directory)
-[q, t_out, s_t] = task_space_line_trap(A, B, v_max, a_max, dt, dir_A, dir_B)
+[q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, dir_A, dir_B)
 
 % ==========================================
 % 3. CALCULATE JOINT VELOCITY & ACCELERATION
@@ -38,7 +38,7 @@ t_acc = t_out(1:end-2);
 % ==========================================
 
 % --- Figure 1: Joint Position Graphs q(t) ---
-figure('Name', 'Joint Positions', 'Position', [100, 100, 800, 600]);
+figure('Name', 'Joint Positions', 'Position', [350, 50, 950, 950]);
 sgtitle('Joint Positions q(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -51,7 +51,7 @@ for i = 1:5
 end
 
 % --- Figure 2: Joint Velocity Graphs dq(t) ---
-figure('Name', 'Joint Velocities', 'Position', [150, 150, 800, 600]);
+figure('Name', 'Joint Velocities', 'Position', [350, 50, 950, 950]);
 sgtitle('Joint Velocities dq(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -65,7 +65,7 @@ end
 
 % --- Figure 3: Joint Acceleration Graphs ddq(t) ---
 % You will see continuous acceleration profiles instead of step jumps
-figure('Name', 'Joint Accelerations', 'Position', [200, 200, 800, 600]);
+figure('Name', 'Joint Accelerations', 'Position', [350, 50, 950, 950]);
 sgtitle('Joint Accelerations ddq(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -97,7 +97,7 @@ j_task = diff(a_task) / dt;
 t_j = t_out(1:end-3);
 
 % --- 5.2. Plot Task Space Profiles ---
-figure('Name', 'Task Space Kinematics Profile (S-Curve 7-Phase)', 'Position', [350, 50, 800, 950]);
+figure('Name', 'Task Space Kinematics Profile (S-Curve 7-Phase)', 'Position', [350, 50, 950, 950]);
 
 % 1. Position Profile
 subplot(4, 1, 1);
