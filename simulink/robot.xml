@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<Created by="" on="07/14/26||13:15:42" using="Simscape Multibody Link Version 6.1" from="SolidWorks 30.1.0"/>
+<Created by="" on="07/14/26||15:25:59" using="Simscape Multibody Link Version 6.1" from="SolidWorks 30.1.0"/>
 <ModelUnits mass="kilogram" length="millimeter"/>
 <DataUnits mass="kilogram" length="meter"/>
-<RootAssembly name="robot" uid="robot" version="198">
+<RootAssembly name="robot" uid="robot" version="199">
 <AssemblyFile name="robot.SLDASM" type="SolidWorks Assembly"/>
 <InstanceTree>
 <Instance name="link_4-1" uid="link_4-1" entityUid="link_4*:*Default">
 <Transform>
 <Rotation>-5.1766924080709487e-13 1 3.4605558576775457e-15 -5.9688669879203106e-13 -3.4681042039172791e-15 1 1 5.1775250753394175e-13 5.9688978481207637e-13</Rotation>
-<Translation>0.79999999999999982 -1.3266912895439589e-14 0.080000000000002791</Translation>
+<Translation>0.79999999999999982 -2.7558438674024383e-15 0.080000000000002791</Translation>
 </Transform>
 </Instance>
 <Instance name="link_0-1" uid="link_0-1" grounded="true" entityUid="link_0*:*Default">
@@ -21,25 +21,25 @@
 <Instance name="link_1-1" uid="link_1-1" entityUid="link_1*:*Default">
 <Transform>
 <Rotation>1 -3.4914813388413249e-15 -3.4915646762723185e-15 -3.4915646762723185e-15 7.1002231871731108e-13 -1 3.4914813388438074e-15 1 7.1002231871731138e-13</Rotation>
-<Translation>0 4.5499977968936209e-14 0.080000000000000016</Translation>
+<Translation>0 5.5991585551678175e-14 0.080000000000000016</Translation>
 </Transform>
 </Instance>
 <Instance name="link_3-1" uid="link_3-1" entityUid="link_3*:*Default">
 <Transform>
 <Rotation>0 3.4863860252979801e-15 1 3.4930675099545705e-15 1 -3.4863860252979801e-15 -1 3.4930675099545705e-15 0</Rotation>
-<Translation>0.3999999999999998 -1.1870796828568755e-14 0.080000000000001389</Translation>
+<Translation>0.39999999999999974 -1.365311458053211e-15 0.080000000000001389</Translation>
 </Transform>
 </Instance>
 <Instance name="link_5-1" uid="link_5-1" entityUid="link_5*:*Default">
 <Transform>
 <Rotation>1 -6.9111383282915995e-15 -3.4913918244821355e-15 -3.4822877112532243e-15 0 -1 6.9944050551384862e-15 0.99999999999999989 0</Rotation>
-<Translation>0.86999999999999966 -1.3501436895986953e-14 0.080000000000003055</Translation>
+<Translation>0.86999999999999977 -2.9959515254714097e-15 0.080000000000003041</Translation>
 </Transform>
 </Instance>
 <Instance name="link_2-1" uid="link_2-1" entityUid="link_2*:*Default">
 <Transform>
 <Rotation>1 6.9388939039072126e-15 3.4899847287179041e-15 -3.4899847287178804e-15 -3.4908635363974255e-15 0.99999999999999989 6.9388939039072252e-15 -0.99999999999999989 -3.4908635363974015e-15</Rotation>
-<Translation>0.39999999999999936 -0.12500000000001185 0.080000000000001389</Translation>
+<Translation>0.39999999999999936 -0.12500000000000136 0.080000000000001389</Translation>
 </Transform>
 </Instance>
 </InstanceTree>
@@ -56,7 +56,7 @@
 <InstancePath>
 <Uid>link_1-1</Uid>
 </InstancePath>
-<Position>0 -0.080000000000000016 -8.3795552132237851e-16</Position>
+<Position>0 -0.080000000000000016 -8.3795552132237861e-16</Position>
 <Axis>0 1 1.0474444016529665e-14</Axis>
 </ConstraintGeometry>
 </Coincident>
@@ -97,7 +97,7 @@
 <InstancePath>
 <Uid>link_3-1</Uid>
 </InstancePath>
-<Position>-6.2450045135165055e-16 0 0.18000000000000005</Position>
+<Position>-6.2450045135165055e-16 0 0.17999999999999999</Position>
 <Axis>-3.4914813388431334e-15 0 1</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
@@ -113,7 +113,7 @@
 <InstancePath>
 <Uid>link_4-1</Uid>
 </InstancePath>
-<Position>2.9851121574608896e-14 0 -0.050000000000000003</Position>
+<Position>2.9851121574608896e-14 0 -0.049999999999999996</Position>
 <Axis>-5.9690832316967414e-13 0 1</Axis>
 </ConstraintGeometry>
 <ConstraintGeometry geomType="circle">
@@ -124,70 +124,6 @@
 <Axis>0 0 1</Axis>
 </ConstraintGeometry>
 </Coincident>
-<Parallel name="Parallel2">
-<ConstraintGeometry geomType="cylinder">
-<InstancePath>
-<Uid>link_2-1</Uid>
-</InstancePath>
-<Position>-0.45000099999999998 -1.5681900222830336e-15 0</Position>
-<Axis>1 3.4914813388431326e-15 0</Axis>
-</ConstraintGeometry>
-<ConstraintGeometry geomType="cylinder">
-<InstancePath>
-<Uid>link_3-1</Uid>
-</InstancePath>
-<Position>-6.2450045135165055e-16 0 0.18000000000000005</Position>
-<Axis>3.4914813388431334e-15 0 -1</Axis>
-</ConstraintGeometry>
-</Parallel>
-<Concentric name="Concentric2">
-<ConstraintGeometry geomType="cylinder">
-<InstancePath>
-<Uid>link_3-1</Uid>
-</InstancePath>
-<Position>-6.2450045135165055e-16 0 0.18000000000000005</Position>
-<Axis>3.4914813388431334e-15 0 -1</Axis>
-</ConstraintGeometry>
-<ConstraintGeometry geomType="cylinder">
-<InstancePath>
-<Uid>link_5-1</Uid>
-</InstancePath>
-<Position>0 0 0</Position>
-<Axis>-1 3.4082146119962466e-15 0</Axis>
-</ConstraintGeometry>
-</Concentric>
-<Parallel name="Parallel3">
-<ConstraintGeometry geomType="plane">
-<InstancePath>
-<Uid>link_2-1</Uid>
-</InstancePath>
-<Position>0 1.9428902930940239e-16 -0.054999999999999993</Position>
-<Axis>0 3.491481338843133e-15 -0.99999999999999989</Axis>
-</ConstraintGeometry>
-<ConstraintGeometry geomType="plane">
-<InstancePath>
-<Uid>link_4-1</Uid>
-</InstancePath>
-<Position>1.2487233469471448e-13 -0.15000000000000002 -0.079999999999999988</Position>
-<Axis>5.9690832316967414e-13 0 -1</Axis>
-</ConstraintGeometry>
-</Parallel>
-<Parallel name="Parallel4">
-<ConstraintGeometry geomType="plane">
-<InstancePath>
-<Uid>link_0-1</Uid>
-</InstancePath>
-<Position>0.12500000000000056 0.12499999999999961 -0.029999999999999562</Position>
-<Axis>1 -3.4914813388431334e-15 3.4914813388431334e-15</Axis>
-</ConstraintGeometry>
-<ConstraintGeometry geomType="plane">
-<InstancePath>
-<Uid>link_3-1</Uid>
-</InstancePath>
-<Position>2.0816681711721685e-16 0 -0.059999999999999998</Position>
-<Axis>3.4914813388431334e-15 0 -1</Axis>
-</ConstraintGeometry>
-</Parallel>
 </Constraints>
 </RootAssembly>
 <Assemblies>
