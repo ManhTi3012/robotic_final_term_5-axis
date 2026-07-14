@@ -2,7 +2,7 @@ function [ang1_i, ang2_i, ang3_i, ang4_i, ang5_i] = inverse_kinematic(xi, yi, zi
 %INVERSE_KINEMATIC Summary of this function goes here
 %   Detailed explanation goes here
 
-% Kinematic model info (m, rad)
+% kinematic model info (m, rad)
 L1 = 0.4;    % distance from link 2 pivot to link 3 pivot
 L2 = 0.4;    % distance from link 3 pivot to ball joint center
 R = 0.07;      % ball joint radius
@@ -71,15 +71,15 @@ vz_local = V_local(3);
 
 
 
-% Option A: No-Flip
+% no flip
 ang5_A = atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
 ang4_A = atan2(vy_local, -vz_local);
 
-% Option B: Flip
+% flip
 ang5_B = -atan2(sqrt(vy_local^2 + vz_local^2), vx_local);
 ang4_B = atan2(-vy_local, vz_local);
 
-% Compare distances
+% compare
 dist_A = abs(ang4_A - prev_ang4) + abs(ang5_A - prev_ang5);
 dist_B = abs(ang4_B - prev_ang4) + abs(ang5_B - prev_ang5);
 
@@ -91,12 +91,12 @@ else
     ang5_i = ang5_B;
 end
 
-% Deadband handling
+% deadband handling
 if abs(ang5_i) < 1e-3
     ang4_i = prev_ang4;
 end
 
-% MUST DO THIS AT THE VERY END: Update the memory for the next loop
+% update
 prev_ang4 = ang4_i;
 prev_ang5 = ang5_i;
 
