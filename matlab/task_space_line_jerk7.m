@@ -3,8 +3,7 @@ function [q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, 
     A = A(:);    
     B = B(:);    
     dir_A = dir_A(:); 
-    dir_B = dir_B(:);
-             
+    dir_B = dir_B(:);     
     L = norm(B - A);
     
     if L < 1e-6
@@ -86,26 +85,20 @@ function [q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, 
     
     s1 = l1;       s2 = s1 + l2;  s3 = s2 + l3;
     s4 = s3 + l4;  s5 = s4 + l5;  s6 = s5 + l6;  
-    
 
-%     t_out = 0:dt:tf;
-%     if t_out(end) < tf
-%         t_out(end+1) = tf;
-%     end
     t_base = 0:dt:tf;
     if t_base(end) < tf
-        t_out = [t_base, tf]; % Safely concatenates into a new array
+        t_out = [t_base, tf]; 
     else
         t_out = t_base;
     end
-%     
+    
     num_points = length(t_out);
     q = zeros(5, num_points);
     s_t = zeros(1, num_points);
     
     for i = 1:num_points
         t = t_out(i);
-        
         if t <= t1
             tau = t;
             s_t(i) = fs*tau + (1/6)*J*tau^3;

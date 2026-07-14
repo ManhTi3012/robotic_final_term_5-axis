@@ -1,4 +1,3 @@
-clc; clear; close all;
 
 % ==========================================
 % 1. INITIALIZE INPUT PARAMETERS
@@ -129,3 +128,41 @@ title('4. Task Space Jerk');
 xlabel('Time t (s)');
 ylabel('Jerk j (m/s^3)');
 grid on;
+
+% (Dán ti?p vào dòng cu?i cùng c?a file test.m hi?n t?i)
+
+% ==========================================
+% 6. CALCULATE JOINT TORQUES (DYNAMICS)
+% ==========================================
+N_calc = size(ddq, 2);
+q_calc = q(:, 1:N_calc);
+dq_calc = dq(:, 1:N_calc);
+t_tau = t_acc; 
+
+tau = zeros(5, N_calc);
+
+for i = 1:N_calc
+    q_i = q_calc(:, i);
+    dq_i = dq_calc(:, i);
+    ddq_i = ddq(:, i);
+    
+    % Lúc này test.m s? g?i 3 hàm t? 3 file .m v?a ???c sinh ra ? B??c 2
+    M_i = calc_M(q_i);
+    h_i = calc_h(q_i, dq_i);
+    G_i = calc_G(q_i);
+    
+    tau(:, i) = M_i * ddq_i + h_i + G_i;
+end
+
+% Plot bi?u ?? Torques
+figure('Name', 'Joint Torques', 'Position', [350, 50, 950, 950]);
+sgtitle('Joint Torques \tau(t)');
+for i = 1:5
+    subplot(5, 1, i);
+    plot(t_tau, tau(i, :), 'LineWidth', 1.5, 'Color', '#77AC30');
+    ylabel(['\tau_', num2str(i), ' (N.m)']);
+    grid on;
+    if i == 5
+        xlabel('Time t (s)');
+    end
+end

@@ -75,27 +75,21 @@ H03 = H02 * H_all{3};
 H04 = H03 * H_all{4};
 H05 = H04 * H_all{5};
 
-% Ma tr?n quay (R) và Vector t?nh ti?n (P)
 R1 = H01(1:3, 1:3); R2 = H02(1:3, 1:3); R3 = H03(1:3, 1:3); 
 R4 = H04(1:3, 1:3); R5 = H05(1:3, 1:3);
-
+%J tt
 r_c1_0 = (H01 * Pc1_1); r_c1_0 = r_c1_0(1:3);
 r_c2_0 = (H02 * Pc2_2); r_c2_0 = r_c2_0(1:3);
 r_c3_0 = (H03 * Pc3_3); r_c3_0 = r_c3_0(1:3);
 r_c4_0 = (H04 * Pc4_4); r_c4_0 = r_c4_0(1:3);
 r_c5_0 = (H05 * Pc5_5); r_c5_0 = r_c5_0(1:3);
 
-disp('Jacobi');
-
-% Ma tr?n Jacobi t?nh ti?n
 J_c1 = jacobian(r_c1_0, q);
 J_c2 = jacobian(r_c2_0, q);
 J_c3 = jacobian(r_c3_0, q);
 J_c4 = jacobian(r_c4_0, q);
 J_c5 = jacobian(r_c5_0, q);
-
-
-% Ma tr?n Jacobi quay
+%J quay
 z0 = [0; 0; 1];
 z1 = H01(1:3, 3);
 z2 = H02(1:3, 3);
@@ -107,16 +101,13 @@ Jw2 = [z0, z1, zeros(3,3)];
 Jw3 = [z0, z1, z2, zeros(3,2)];
 Jw4 = [z0, z1, z2, z3, zeros(3,1)];
 Jw5 = [z0, z1, z2, z3, z4];
-
-
-disp('M(q)');
+%M
 m = [m1, m2, m3, m4, m5];
 I_cell  = {I1, I2, I3, I4, I5};
 R_cell  = {R1, R2, R3, R4, R5};
 J_c_cell = {J_c1, J_c2, J_c3, J_c4, J_c5};
 Jw_cell = {Jw1, Jw2, Jw3, Jw4, Jw5};
 n = 5;
-
 M_sym = sym(zeros(n, n));
 for i = 1:n
     M_tinh_tien = J_c_cell{i}.' * m(i) * J_c_cell{i};
@@ -124,15 +115,11 @@ for i = 1:n
     M_sym = M_sym + M_tinh_tien + M_quay;
 end
 M_sym = simplify(M_sym);
-
-
-disp('G(q)');
+%G
 P_sym = g * (m1*r_c1_0(3) + m2*r_c2_0(3) + m3*r_c3_0(3) + m4*r_c4_0(3) + m5*r_c5_0(3));
 G_sym = jacobian(P_sym, q).';
 G_sym = simplify(G_sym);
-
-
-disp('C(q,dq)dq');
+%C
 h = sym(zeros(n,1));
 for j = 1:n
     for k = 1:n
@@ -165,9 +152,10 @@ h_num = vpa(h_num, 5);
 
 
 disp('matlab');
-calc_M = matlabFunction(M_num, 'Vars', {q});
-calc_G = matlabFunction(G_num, 'Vars', {q});
-calc_h = matlabFunction(h_num, 'Vars', {q, dq});
+% Thêm tham s? 'File' ?? t?o ra 3 file .m riêng bi?t
+matlabFunction(M_num, 'File', 'calc_M', 'Vars', {q});
+matlabFunction(G_num, 'File', 'calc_G', 'Vars', {q});
+matlabFunction(h_num, 'File', 'calc_h', 'Vars', {q, dq});
 
 disp(M_num);
 disp(G_num);
