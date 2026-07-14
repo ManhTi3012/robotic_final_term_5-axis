@@ -9,7 +9,7 @@ function ve_workspace_5dof()
 
    
     q1_min = -0.75*pi;   q1_max = 0.75*pi;
-    q2_min = -pi;   q2_max = 0;
+    q2_min = 0;   q2_max = pi;
     q3_min = -0.75*pi;   q3_max = 0.75*pi;
     q4_min = -pi;   q4_max = pi;
     q5_min = -pi;   q5_max = pi;
@@ -36,7 +36,7 @@ function ve_workspace_5dof()
         q5 = q5_rand(i);
 
         H1 = dh_matrix(q1,        d1, 0,  pi/2);
-        H2 = dh_matrix(-q2,       d2, a2, pi);
+        H2 = dh_matrix(q2,       d2, a2, pi);
         H3 = dh_matrix(q3 + pi/2, d3, 0,  pi/2);
         H4 = dh_matrix(q4 + pi,   d4, 0,  pi/2);
         H5 = dh_matrix(q5 + pi/2, 0,  a5, pi);

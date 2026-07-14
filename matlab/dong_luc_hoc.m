@@ -1,7 +1,5 @@
 clc; clear; close all;
 
-disp('?ang kh?i t?o các bi?n Symbolic...');
-
 syms q1 q2 q3 q4 q5 real;
 syms dq1 dq2 dq3 dq4 dq5 real;
 q = [q1; q2; q3; q4; q5];
@@ -10,12 +8,11 @@ dq = [dq1; dq2; dq3; dq4; dq5];
 syms g real
 syms m1 m2 m3 m4 m5 real
 syms xc1 yc1 zc1 xc2 yc2 zc2 xc3 yc3 zc3 xc4 yc4 zc4 xc5 yc5 zc5 real
-syms Ixx1 Iyy1 Izz1 Ixx2 Iyy2 Izz2 Ixx3 Iyy3 Izz3 Ixx4 Iyy4 Izz4 Ixx5 Iyy5 Izz5 real
 
 gia_tri_so = [
     g, 9.81;
     
-    m1, 1.67; m2, 4.2; m3, 2.3; m4, 2; m5, 0.7;
+    m1, 1.7; m2, 4.2; m3, 2.3; m4, 2; m5, 0.7;
     
     
     xc1, 0.0;        yc1, -0.00797;   zc1, 0.0;
@@ -57,7 +54,7 @@ Pc5_5 = [xc5; yc5; zc5; 1];
 d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
 DH_Table = [
     q1,          d1, 0,  pi/2;
-    -q2,         d2, a2, pi;
+    q2,         d2, a2, pi;
     q3 + pi/2,   d3, 0,  pi/2;
     q4 + pi,     d4, 0,  pi/2;
     q5 + pi/2,   0,  a5, pi
@@ -88,7 +85,7 @@ r_c3_0 = (H03 * Pc3_3); r_c3_0 = r_c3_0(1:3);
 r_c4_0 = (H04 * Pc4_4); r_c4_0 = r_c4_0(1:3);
 r_c5_0 = (H05 * Pc5_5); r_c5_0 = r_c5_0(1:3);
 
-disp('Tính toán Ma tr?n Jacobi (T?nh ti?n & Quay)...');
+disp('Jacobi');
 
 % Ma tr?n Jacobi t?nh ti?n
 J_c1 = jacobian(r_c1_0, q);
@@ -111,9 +108,8 @@ Jw3 = [z0, z1, z2, zeros(3,2)];
 Jw4 = [z0, z1, z2, z3, zeros(3,1)];
 Jw5 = [z0, z1, z2, z3, z4];
 
-% 5. TÍNH TOÁN CÁC THÀNH PH?N ??NG L?C H?C M, C, G
-disp('Thi?t l?p Ma tr?n kh?i l??ng M(q) (Quá trình này m?t kho?ng vài ch?c giây)...');
 
+disp('M(q)');
 m = [m1, m2, m3, m4, m5];
 I_cell  = {I1, I2, I3, I4, I5};
 R_cell  = {R1, R2, R3, R4, R5};
@@ -129,43 +125,50 @@ for i = 1:n
 end
 M_sym = simplify(M_sym);
 
-disp('Thi?t l?p Vector tr?ng l?c G(q)...');
+
+disp('G(q)');
 P_sym = g * (m1*r_c1_0(3) + m2*r_c2_0(3) + m3*r_c3_0(3) + m4*r_c4_0(3) + m5*r_c5_0(3));
 G_sym = jacobian(P_sym, q).';
 G_sym = simplify(G_sym);
 
-disp('Thi?t l?p Ma tr?n Coriolis C(q, dq) (?ang x? lý Christoffel symbols)...');
-C_sym = sym(zeros(n, n));
-for k = 1:n
-    for j = 1:n
-        for i = 1:n
-            c_ijk = 0.5 * (diff(M_sym(k,j), q(i)) + diff(M_sym(k,i), q(j)) - diff(M_sym(i,j), q(k)));
-            C_sym(k,j) = C_sym(k,j) + c_ijk * dq(i);
+
+disp('C(q,dq)dq');
+h = sym(zeros(n,1));
+for j = 1:n
+    for k = 1:n
+        for l = 1:n
+            c_j = 0.5*( ...
+                diff(M_sym(k,j),q(l)) + ...
+                diff(M_sym(l,j),q(k)) - ...
+                diff(M_sym(k,l),q(j)));
+
+            h(j) = h(j) + c_j*dq(k)*dq(l);
         end
     end
 end
-C_sym = simplify(C_sym);
+h = simplify(h);
 
-% 6. THAY S? VÀO BI?U TH?C SYMBOLIC
-disp('?ang thay giá tr? s? vào bi?u th?c...');
+
+
+disp('number');
 vars = gia_tri_so(:, 1);
 vals = gia_tri_so(:, 2);
 
 M_num = subs(M_sym, vars, vals);
 G_num = subs(G_sym, vars, vals);
-C_num = subs(C_sym, vars, vals);
+h_num = subs(h, vars, vals);
 
-% Xóa các s? 0 x?p x? nh? ?? hàm code s?ch h?n
+
 M_num = vpa(M_num, 5); 
 G_num = vpa(G_num, 5);
-C_num = vpa(C_num, 5);
+h_num = vpa(h_num, 5);
 
-% Chuy?n bi?u th?c toán h?c thành hàm MATLAB (?? ch?y nhanh trong vòng l?p)
-disp('T?o hàm MATLAB t? ??ng calc_M, calc_C, calc_G...');
+
+disp('matlab');
 calc_M = matlabFunction(M_num, 'Vars', {q});
 calc_G = matlabFunction(G_num, 'Vars', {q});
-calc_C = matlabFunction(C_num, 'Vars', {q, dq});
+calc_h = matlabFunction(h_num, 'Vars', {q, dq});
 
 disp(M_num);
 disp(G_num);
-disp(C_num);
+disp(h_num);
