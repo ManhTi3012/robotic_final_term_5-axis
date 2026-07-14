@@ -37,7 +37,7 @@ t_acc = t_out(1:end-2);
 % ==========================================
 
 % --- Figure 1: Joint Position Graphs q(t) ---
-figure('Name', 'Joint Positions', 'Position', [350, 50, 950, 950]);
+figure('Name', 'Joint Positions', 'Position', [350, 50, 1400, 950]);
 sgtitle('Joint Positions q(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -50,7 +50,7 @@ for i = 1:5
 end
 
 % --- Figure 2: Joint Velocity Graphs dq(t) ---
-figure('Name', 'Joint Velocities', 'Position', [350, 50, 950, 950]);
+figure('Name', 'Joint Velocities', 'Position', [350, 50, 1400, 950]);
 sgtitle('Joint Velocities dq(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -64,7 +64,7 @@ end
 
 % --- Figure 3: Joint Acceleration Graphs ddq(t) ---
 % You will see continuous acceleration profiles instead of step jumps
-figure('Name', 'Joint Accelerations', 'Position', [350, 50, 950, 950]);
+figure('Name', 'Joint Accelerations', 'Position', [350, 50, 1400, 950]);
 sgtitle('Joint Accelerations ddq(t)');
 for i = 1:5
     subplot(5, 1, i);
@@ -96,7 +96,7 @@ j_task = diff(a_task) / dt;
 t_j = t_out(1:end-3);
 
 % --- 5.2. Plot Task Space Profiles ---
-figure('Name', 'Task Space Kinematics Profile (S-Curve 7-Phase)', 'Position', [350, 50, 950, 950]);
+figure('Name', 'Task Space Kinematics Profile (S-Curve 7-Phase)', 'Position', [350, 50, 1400, 950]);
 
 % 1. Position Profile
 subplot(4, 1, 1);
@@ -155,7 +155,7 @@ for i = 1:N_calc
 end
 
 % Plot bi?u ?? Torques
-figure('Name', 'Joint Torques', 'Position', [350, 50, 950, 950]);
+figure('Name', 'Joint Torques', 'Position', [350, 50, 1400, 950]);
 sgtitle('Joint Torques \tau(t)');
 for i = 1:5
     subplot(5, 1, i);
