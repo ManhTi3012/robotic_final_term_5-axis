@@ -5,15 +5,15 @@
     
     DH_Table = [
         q1          ,d1    ,0      ,pi/2;
-        -q2         ,d2    ,a2     ,pi;
+        q2         ,d2    ,a2     ,pi;
         q3+pi/2     ,d3    ,d4      ,pi/2;
-%         pi       ,d4    ,0      ,pi/2;
-%         q5+pi/2     ,0     ,a5     ,pi
+        pi       ,d4    ,0      ,pi/2;
+       q5+pi/2     ,0     ,a5     ,pi
     ];
     num_links = size(DH_Table, 1);
     T_0_n = eye(4); 
     H_all = cell(1, num_links);
-    R_0_i_all = cell(1, num_links);
+    A_0_i_all = cell(1, num_links);
     
     for i = 1:num_links
         theta = DH_Table(i, 1);
@@ -34,9 +34,9 @@
 
         T_0_n = T_0_n * H;
         
-        R_0_i_all{i} = simplify(T_0_n(1:3, 1:3));
-        fprintf('MA TRAN QUAY R_0_%d:\n', i);
-        disp(R_0_i_all{i});
+        A_0_i_all{i} = simplify(T_0_n);
+        fprintf('MA TRAN QUAY A_0_%d:\n', i);
+        disp(A_0_i_all{i});
     end
 
     T_0_n = simplify(T_0_n);
