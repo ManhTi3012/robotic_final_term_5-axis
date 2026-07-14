@@ -9,8 +9,8 @@ function ve_workspace_5dof()
 
    
     q1_min = -0.75*pi;   q1_max = 0.75*pi;
-    q2_min = 0;   q2_max = pi;
-    q3_min = -0.75*pi;   q3_max = 0.75*pi;
+    q2_min = 0;   q2_max = pi/2;
+    q3_min = -0.5*pi;   q3_max = 0.5*pi;
     q4_min = -pi;   q4_max = pi;
     q5_min = -pi;   q5_max = pi;
 

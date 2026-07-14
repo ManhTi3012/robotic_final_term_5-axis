@@ -4,16 +4,16 @@ clc; clear; close all;
 % 1. INITIALIZE INPUT PARAMETERS
 % ==========================================
 % Spatial coordinates (Ensure they are within the robot leg's workspace)
-A = [0.2; 0.1; -0];    % Start point (x, y, z) in meters
-B = [0.3; 0.2; -0];    % End point (x, y, z) in meters
+A = [0.2; -0.6; 0];    % Start point (x, y, z) in meters
+B = [0.3; 0.6; 0];    % End point (x, y, z) in meters
 
 dir_A = [0; 0; -1];    % End-effector orientation at point A
 dir_B = [0; 0; -1];    % End-effector orientation at point B
 
 % Kinematic parameters (7-Phase S-Curve)
-v_max = 0.02;  % m/s   - Maximum constant feedrate
-a_max = 0.1;   % m/s^2 - Maximum acceleration
-j_max = 1.5;     % m/s^3 - Jerk limit to prevent mechanical vibrations
+v_max = 0.3;  % m/s   - Maximum constant feedrate
+a_max = 0.5;   % m/s^2 - Maximum acceleration
+j_max = 1;     % m/s^3 - Jerk limit to prevent mechanical vibrations
 dt = 0.001;     % s     - Sampling time (10ms)
 
 % ==========================================
