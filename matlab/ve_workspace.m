@@ -7,13 +7,11 @@ function ve_workspace_5dof()
     d4 = 0.4; 
     a5 = 0.07;
 
-   
     q1_min = -0.75*pi;   q1_max = 0.75*pi;
     q2_min = 0;   q2_max = pi/2;
     q3_min = -0.5*pi;   q3_max = 0.5*pi;
     q4_min = -pi;   q4_max = pi;
     q5_min = -pi;   q5_max = pi;
-
 
     N = 500000;
 
@@ -22,7 +20,6 @@ function ve_workspace_5dof()
     q3_rand = q3_min + (q3_max - q3_min) * rand(N, 1);
     q4_rand = q4_min + (q4_max - q4_min) * rand(N, 1);
     q5_rand = q5_min + (q5_max - q5_min) * rand(N, 1);
-
 
     X = zeros(N, 1);
     Y = zeros(N, 1);
@@ -41,14 +38,12 @@ function ve_workspace_5dof()
         H4 = dh_matrix(q4 + pi,   d4, 0,  pi/2);
         H5 = dh_matrix(q5 + pi/2, 0,  a5, pi);
 
-
         T_0_5 = H1 * H2 * H3 * H4 * H5;
 
         X(i) = T_0_5(1, 4);
         Y(i) = T_0_5(2, 4);
         Z(i) = T_0_5(3, 4);
     end
-
 
     figure('Name', '', 'Color', 'w');
     scatter3(X, Y, Z, 3, Z, 'filled'); 
@@ -66,20 +61,17 @@ function ve_workspace_5dof()
     
     figure('Name', '', 'Color', 'w', 'Position', [100, 100, 1200, 400]);
 
-    
     subplot(1, 2, 1);
     scatter(X, Y, 1, 'b', '.');
     title('XY');
     xlabel(' X (m)'); ylabel(' Y (m)');
     axis equal; grid on;
 
-   
     subplot(1, 2, 2);
     scatter(X, Z, 1, 'r', '.');
     title('XZ');
     xlabel('X (m)'); ylabel('Z (m)');
     axis equal; grid on;
-    
 end
 
 function H = dh_matrix(theta, d, a, alpha)

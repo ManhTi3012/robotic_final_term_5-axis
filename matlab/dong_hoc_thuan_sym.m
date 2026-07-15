@@ -1,8 +1,6 @@
 
-
     syms q1 d1 q2 q3 q4 q5 d1 d2 a2 d3 d4 a5  real; 
-    
-    
+   
     DH_Table = [
         q1          ,d1    ,0      ,pi/2;
         q2         ,d2    ,a2     ,pi;
@@ -20,7 +18,6 @@
         d     = DH_Table(i, 2);
         a     = DH_Table(i, 3);
         alpha = DH_Table(i, 4);
-
 
         H = [ cos(theta) -sin(theta)*cos(alpha)  sin(theta)*sin(alpha) a*cos(theta);
               sin(theta)  cos(theta)*cos(alpha) -cos(theta)*sin(alpha) a*sin(theta);

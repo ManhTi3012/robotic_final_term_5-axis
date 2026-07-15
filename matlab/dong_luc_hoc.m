@@ -14,14 +14,12 @@ gia_tri_so = [
     
     m1, 1.7; m2, 4.2; m3, 2.3; m4, 2; m5, 0.7;
     
-    
     xc1, 0.0;        yc1, -0.00797;   zc1, 0.0;
     xc2, -0.2;       yc2, 0.0;        zc2, 0.0; 
     xc3, 0.0;        yc3, 0.0;        zc3, 0.04879;
     xc4, 0.0;        yc4, -0.1272;    zc4, 0.0;
     xc5, -0.06155;   yc5, 0.0;        zc5, 0.0;
 ];
-
 
 I1 = [ 0.004558,  0.000000,  0.000000;
        0.000000,  0.003457,  0.000000;
@@ -49,7 +47,6 @@ Pc2_2 = [xc2; yc2; zc2; 1];
 Pc3_3 = [xc3; yc3; zc3; 1];
 Pc4_4 = [xc4; yc4; zc4; 1];
 Pc5_5 = [xc5; yc5; zc5; 1];
-
 
 d1 = 0.08; d2 = 0.125; a2 = 0.4; d3 = 0.125; d4 = 0.4; a5 = 0.07;
 DH_Table = [
@@ -135,8 +132,6 @@ for j = 1:n
 end
 h = simplify(h);
 
-
-
 disp('number');
 vars = gia_tri_so(:, 1);
 vals = gia_tri_so(:, 2);
@@ -145,14 +140,11 @@ M_num = subs(M_sym, vars, vals);
 G_num = subs(G_sym, vars, vals);
 h_num = subs(h, vars, vals);
 
-
 M_num = vpa(M_num, 5); 
 G_num = vpa(G_num, 5);
 h_num = vpa(h_num, 5);
 
-
 disp('matlab');
-% Thêm tham s? 'File' ?? t?o ra 3 file .m riêng bi?t
 matlabFunction(M_num, 'File', 'calc_M', 'Vars', {q});
 matlabFunction(G_num, 'File', 'calc_G', 'Vars', {q});
 matlabFunction(h_num, 'File', 'calc_h', 'Vars', {q, dq});

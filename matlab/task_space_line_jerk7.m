@@ -14,6 +14,7 @@ function [q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, 
         s_t = 0;
         return;
     end
+    
     F = v_max;
     A_acc = a_max;
     D_dec = a_max;  
@@ -32,8 +33,6 @@ function [q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, 
             D_dec = sqrt(J * (F - fe));
         end
         
-       
-        
         % Travel length condition 
         alpha_term = 1/(2*A_acc) + 1/(2*D_dec);
         beta_term  = A_acc/(2*J) + D_dec/(2*J);
@@ -47,7 +46,6 @@ function [q, t_out, s_t] = task_space_line_jerk7(A, B, v_max, a_max, j_max, dt, 
             break; 
         end
     end
-
 
     T1 = A_acc / J;
     T3 = A_acc / J;
